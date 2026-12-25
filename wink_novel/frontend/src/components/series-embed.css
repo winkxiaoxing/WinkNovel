@@ -1,0 +1,46 @@
+/* Live series soft-slide embed: viewport == card size (1080×1440 in iframe). */
+
+html[data-series-embed='1'],
+html[data-series-embed='1'] body,
+html[data-series-embed='1'] #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.series-embed-shell,
+.series-embed-main {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  background: var(--bg-base, #070b14);
+  color: var(--text-primary, #e8eef7);
+}
+
+.series-embed-main {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.series-embed-main--landing {
+  overflow: auto;
+}
+
+.series-embed-fallback {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-secondary, #9aa8bc);
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Hide chrome that fights a tall phone-like viewport */
+html[data-series-embed='1'] .app-header {
+  display: none !important;
+}

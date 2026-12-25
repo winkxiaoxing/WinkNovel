@@ -1,0 +1,8 @@
+requests>=2.25.1
+openai>=1.0.0
+json5>=0.9.6
+uvicorn>=0.42.0
+fastapi>=0.135.2
+json_repair>=0.58.6
+python-docx>=1.1.0
+cryptography>=39.0.0

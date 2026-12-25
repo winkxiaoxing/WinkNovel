@@ -1,0 +1,110 @@
+.tip-lyric-scene-figure {
+  margin-top: 38px;
+  padding: 15px 16px 16px;
+  border-color: rgba(91, 77, 65, 0.12);
+  border-radius: 25px 29px 24px 30px / 27px 24px 30px 25px;
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.98), rgba(247, 243, 235, 0.98));
+  box-shadow: 0 13px 34px rgba(63, 48, 38, 0.075);
+}
+
+.tip-lyric-scene-figure figcaption {
+  gap: 10px;
+  margin: 0 5px 11px;
+}
+
+.tip-lyric-scene-figure figcaption span {
+  color: #c96850;
+  font-size: 0.77em;
+}
+
+.tip-lyric-scene-figure figcaption strong {
+  color: #263248;
+  font-size: 1.02em;
+  font-weight: 680;
+}
+
+.tip-lyric-image-frame {
+  position: relative;
+  aspect-ratio: 1609 / 978;
+  overflow: hidden;
+  border-radius: 18px 21px 18px 23px / 20px 18px 22px 19px;
+  background: #e9e3d8;
+  box-shadow:
+    inset 0 0 0 1px rgba(53, 43, 36, 0.12),
+    0 8px 20px rgba(55, 42, 34, 0.08);
+}
+
+.tip-lyric-image-frame::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 30px rgba(44, 34, 28, 0.055);
+  content: '';
+  pointer-events: none;
+}
+
+.tip-lyric-image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.writing-tip-series-answer--lyric .writing-tip-series-illustration--lyric {
+  flex: none;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0;
+}
+
+.writing-tip-series-answer--lyric .tip-lyric-scene-figure {
+  margin: 0;
+  padding: 8px 9px 9px;
+  border-radius: 14px 17px 14px 18px;
+}
+
+.writing-tip-series-answer--lyric .tip-lyric-scene-figure figcaption {
+  margin: 0 3px 6px;
+  gap: 8px;
+}
+
+.writing-tip-series-answer--lyric .tip-lyric-scene-figure figcaption span {
+  font-size: 10px;
+}
+
+.writing-tip-series-answer--lyric .tip-lyric-scene-figure figcaption strong {
+  font-size: 13px;
+}
+
+.writing-tip-series-answer--lyric .tip-lyric-image-frame {
+  height: auto;
+  aspect-ratio: 1609 / 978;
+  border-radius: 10px 12px 10px 13px;
+}
+
+@media (max-width: 760px) {
+  .tip-lyric-scene-figure {
+    margin-top: 30px;
+    padding: 11px 10px 10px;
+    border-radius: 18px 21px 18px 22px;
+  }
+
+  .tip-lyric-scene-figure figcaption {
+    display: block;
+    margin: 0 4px 8px;
+  }
+
+  .tip-lyric-scene-figure figcaption strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.92em;
+  }
+
+  .tip-lyric-image-frame {
+    border-radius: 13px 15px 13px 16px;
+  }
+}

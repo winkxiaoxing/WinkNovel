@@ -1,0 +1,412 @@
+/* 021–050: aligned editorial hand-drawn diagrams. */
+.tip-extended {
+  --extended-main: #d1644b;
+  --extended-secondary: #4d9187;
+  --extended-ink: #403a35;
+}
+
+.tip-extended--conflict {
+  --extended-main: #c85e4c;
+  --extended-secondary: #6974b8;
+}
+
+.tip-extended--rhythm {
+  --extended-main: #c78135;
+  --extended-secondary: #4c9084;
+}
+
+.tip-extended-scene {
+  position: relative;
+  display: grid;
+  grid-template-rows: 42px 236px 44px;
+  height: 322px;
+  min-height: 322px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 30px 34px 31px 36px / 31px 29px 35px 33px;
+  background:
+    radial-gradient(circle at 9% 15%, rgba(232, 168, 75, 0.07) 0 7%, transparent 7.4%),
+    radial-gradient(circle at 91% 79%, rgba(78, 149, 137, 0.07) 0 9%, transparent 9.4%),
+    linear-gradient(118deg, #fffdf8, #faf7f0);
+  box-shadow:
+    inset 0 0 0 1px rgba(79, 69, 59, 0.075),
+    0 11px 30px rgba(76, 57, 41, 0.045);
+}
+
+.tip-extended-scene > .tip-art-teaching-cue {
+  position: relative;
+  z-index: 8;
+  top: auto;
+  left: auto;
+  align-self: center;
+  max-width: none;
+  margin: 0 17px;
+}
+
+.tip-extended-board {
+  position: relative;
+  min-height: 0;
+}
+
+.tip-extended-connectors {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tip-extended-connectors path {
+  fill: none;
+  stroke: var(--extended-secondary);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.tip-extended-connectors path.is-main {
+  stroke: var(--extended-main);
+  stroke-width: 3.8;
+}
+
+.tip-extended-connectors .tip-extended-pencil-echo {
+  stroke: color-mix(in srgb, var(--extended-main), transparent 76%);
+  stroke-width: 1.15;
+}
+
+.tip-extended-connectors marker path {
+  fill: var(--extended-secondary);
+  stroke: none;
+}
+
+.tip-extended-connectors marker path.is-marker-main {
+  fill: var(--extended-main);
+}
+
+.tip-extended-icon {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+}
+
+.tip-extended-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 2px rgba(58, 47, 39, 0.08));
+}
+
+.tip-extended-nodes {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tip-extended-node {
+  --node-accent: #d96e55;
+  --node-wash: rgba(226, 119, 93, 0.15);
+  position: absolute;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  width: clamp(136px, 19%, 164px);
+  min-height: 66px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 8px;
+  border: 1px solid color-mix(in srgb, var(--node-accent), transparent 68%);
+  border-radius: 17px 20px 16px 21px / 18px 16px 21px 17px;
+  background: rgba(255, 253, 248, 0.95);
+  box-shadow: 0 5px 13px rgba(62, 48, 38, 0.065);
+  color: var(--extended-ink);
+  font-family: var(--theme-font-display, 'Noto Serif SC', serif);
+  transform: translate(-50%, -50%);
+}
+
+.tip-extended-node::after {
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--node-accent), transparent 52%);
+  content: '';
+  transform: rotate(-2deg);
+}
+
+.tip-extended-node.is-amber { --node-accent: #d59637; --node-wash: rgba(232, 168, 75, 0.18); }
+.tip-extended-node.is-indigo { --node-accent: #737cc2; --node-wash: rgba(108, 120, 201, 0.15); }
+.tip-extended-node.is-teal { --node-accent: #4e9589; --node-wash: rgba(78, 149, 137, 0.15); }
+
+.tip-extended-node-index {
+  position: absolute;
+  top: -7px;
+  left: 10px;
+  min-width: 25px;
+  padding: 2px 5px 3px;
+  border: 1px solid color-mix(in srgb, var(--node-accent), transparent 40%);
+  border-radius: 999px;
+  background: #fffdf8;
+  color: var(--node-accent);
+  font-size: 8px;
+  font-weight: 850;
+  line-height: 1;
+  text-align: center;
+}
+
+.tip-extended-node-mark {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+}
+
+.tip-extended-node-mark::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 54% 46% 48% 52% / 48% 56% 44% 52%;
+  background: var(--node-wash);
+  content: '';
+  transform: rotate(-4deg);
+}
+
+.tip-extended-node-mark .tip-extended-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.tip-extended-node > strong {
+  position: relative;
+  z-index: 1;
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 11.5px;
+  font-weight: 760;
+  line-height: 1.38;
+  text-align: left;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Fixed anchors: every layout owns clear node lanes and clear connector gutters. */
+.tip-extended--route .is-node-0 { left: 12.5%; top: 54%; }
+.tip-extended--route .is-node-1 { left: 37.5%; top: 54%; }
+.tip-extended--route .is-node-2 { left: 62.5%; top: 54%; }
+.tip-extended--route .is-node-3 { left: 87.5%; top: 54%; }
+
+.tip-extended--stairs .is-node-0 { left: 12.5%; top: 75%; }
+.tip-extended--stairs .is-node-1 { left: 36.5%; top: 58%; }
+.tip-extended--stairs .is-node-2 { left: 62.5%; top: 42%; }
+.tip-extended--stairs .is-node-3 { left: 87.5%; top: 25%; }
+
+.tip-extended--orbit .is-node-0,
+.tip-extended--filter .is-node-0,
+.tip-extended--funnel .is-node-0 { left: 15%; top: 30%; }
+.tip-extended--orbit .is-node-1,
+.tip-extended--filter .is-node-1,
+.tip-extended--funnel .is-node-1 { left: 85%; top: 30%; }
+.tip-extended--orbit .is-node-2,
+.tip-extended--filter .is-node-2,
+.tip-extended--funnel .is-node-2 { left: 15%; top: 76%; }
+.tip-extended--orbit .is-node-3,
+.tip-extended--filter .is-node-3,
+.tip-extended--funnel .is-node-3 { left: 85%; top: 76%; }
+
+.tip-extended--fork .is-node-0 { left: 50%; top: 17%; }
+.tip-extended--fork .is-node-1 { left: 18%; top: 53%; }
+.tip-extended--fork .is-node-2 { left: 82%; top: 53%; }
+.tip-extended--fork .is-node-3 { left: 50%; top: 86%; }
+
+.tip-extended--bridge .is-node-0 { left: 12.5%; top: 68%; }
+.tip-extended--bridge .is-node-1 { left: 37.5%; top: 38%; }
+.tip-extended--bridge .is-node-2 { left: 62.5%; top: 38%; }
+.tip-extended--bridge .is-node-3 { left: 87.5%; top: 68%; }
+
+.tip-extended--cycle .is-node-0 { left: 18%; top: 27%; }
+.tip-extended--cycle .is-node-1 { left: 82%; top: 27%; }
+.tip-extended--cycle .is-node-2 { left: 82%; top: 79%; }
+.tip-extended--cycle .is-node-3 { left: 18%; top: 79%; }
+
+.tip-extended-focus {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 52%;
+  display: flex;
+  width: 158px;
+  min-height: 64px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--extended-secondary), transparent 68%);
+  border-radius: 18px 21px 17px 22px / 19px 17px 22px 18px;
+  background: rgba(239, 249, 246, 0.96);
+  box-shadow: 0 5px 14px rgba(62, 48, 38, 0.07);
+  color: #45413d;
+  transform: translate(-50%, -50%);
+}
+
+.tip-extended-focus > .tip-extended-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.tip-extended-focus > span {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.tip-extended-focus strong {
+  font-family: var(--theme-font-display, 'Noto Serif SC', serif);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.tip-extended-focus small {
+  color: #70837e;
+  font-size: 8.5px;
+  font-weight: 620;
+  line-height: 1.3;
+}
+
+.tip-extended-focus.is-route { top: 12%; }
+.tip-extended-focus.is-stairs,
+.tip-extended-focus.is-bridge { top: 86%; }
+
+.tip-extended-scene > .tip-refined-conclusion {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: 8;
+  align-self: center;
+  justify-self: center;
+  max-width: calc(100% - 34px);
+  margin: 0;
+  padding: 5px 12px 6px 9px;
+  transform: rotate(-0.35deg);
+}
+
+.tip-extended-scene > .tip-refined-conclusion strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Export card: reserve an exact, non-clipping height for the whole diagram. */
+.writing-tip-series-answer .writing-tip-series-illustration:has(.tip-extended-scene) {
+  max-height: 306px;
+}
+
+.writing-tip-series-answer .writing-tip-series-illustration .tip-extended figcaption {
+  margin: 0 6px 5px;
+}
+
+.writing-tip-series-answer .writing-tip-series-illustration .tip-extended-scene {
+  grid-template-rows: 34px 206px 38px;
+  height: 278px;
+  min-height: 278px;
+  border-radius: 22px 25px 22px 27px / 23px 21px 27px 22px;
+}
+
+.writing-tip-series-answer .tip-extended-node {
+  min-height: 58px;
+  padding-block: 6px;
+}
+
+.writing-tip-series-answer .tip-extended-focus {
+  min-height: 56px;
+}
+
+@media (max-width: 720px) {
+  .tip-extended-scene {
+    grid-template-rows: 52px 332px 52px;
+    height: 436px;
+    min-height: 436px;
+  }
+
+  .tip-extended-connectors {
+    display: none;
+  }
+
+  .tip-extended-node {
+    grid-template-columns: 36px minmax(0, 1fr);
+    width: 42%;
+    min-height: 84px;
+    gap: 6px;
+    padding: 8px 8px 8px 6px;
+  }
+
+  .tip-extended-node-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tip-extended-node-mark .tip-extended-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tip-extended-node > strong {
+    font-size: 10.5px;
+    line-height: 1.32;
+    -webkit-line-clamp: 3;
+  }
+
+  .tip-extended--route .is-node-0,
+  .tip-extended--stairs .is-node-0,
+  .tip-extended--orbit .is-node-0,
+  .tip-extended--fork .is-node-0,
+  .tip-extended--bridge .is-node-0,
+  .tip-extended--cycle .is-node-0,
+  .tip-extended--filter .is-node-0,
+  .tip-extended--funnel .is-node-0 { left: 25%; top: 18%; }
+
+  .tip-extended--route .is-node-1,
+  .tip-extended--stairs .is-node-1,
+  .tip-extended--orbit .is-node-1,
+  .tip-extended--fork .is-node-1,
+  .tip-extended--bridge .is-node-1,
+  .tip-extended--cycle .is-node-1,
+  .tip-extended--filter .is-node-1,
+  .tip-extended--funnel .is-node-1 { left: 75%; top: 18%; }
+
+  .tip-extended--route .is-node-2,
+  .tip-extended--stairs .is-node-2,
+  .tip-extended--orbit .is-node-2,
+  .tip-extended--fork .is-node-2,
+  .tip-extended--bridge .is-node-2,
+  .tip-extended--cycle .is-node-2,
+  .tip-extended--filter .is-node-2,
+  .tip-extended--funnel .is-node-2 { left: 25%; top: 82%; }
+
+  .tip-extended--route .is-node-3,
+  .tip-extended--stairs .is-node-3,
+  .tip-extended--orbit .is-node-3,
+  .tip-extended--fork .is-node-3,
+  .tip-extended--bridge .is-node-3,
+  .tip-extended--cycle .is-node-3,
+  .tip-extended--filter .is-node-3,
+  .tip-extended--funnel .is-node-3 { left: 75%; top: 82%; }
+
+  .tip-extended-focus,
+  .tip-extended-focus.is-route,
+  .tip-extended-focus.is-stairs,
+  .tip-extended-focus.is-bridge {
+    top: 50%;
+    width: min(190px, 58%);
+  }
+
+  .tip-extended-scene > .tip-refined-conclusion {
+    max-width: calc(100% - 24px);
+  }
+}

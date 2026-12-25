@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="dSky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#f8e4d8"/>
+      <stop offset="35%" stop-color="#e8b8a0"/>
+      <stop offset="70%" stop-color="#c87868"/>
+      <stop offset="100%" stop-color="#8a4a52"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#dSky)"/>
+  <circle cx="1480" cy="220" r="90" fill="#f4c896" opacity="0.45"/>
+  <circle cx="1480" cy="220" r="120" fill="#e8a070" opacity="0.2"/>
+  <path d="M0 680 Q400 560 800 620 T1600 580 L1920 640 L1920 1080 L0 1080 Z" fill="#6b3848" opacity="0.35"/>
+  <path d="M0 760 Q320 660 640 720 T1280 680 L1920 740 L1920 1080 L0 1080 Z" fill="#4a2838" opacity="0.4"/>
+  <path d="M0 820 Q200 740 480 780 T960 760 T1920 800 L1920 1080 L0 1080 Z" fill="#2a1828" opacity="0.45"/>
+  <ellipse cx="960" cy="900" rx="800" ry="180" fill="#1a1018" opacity="0.25"/>
+</svg>

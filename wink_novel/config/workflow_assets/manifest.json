@@ -1,0 +1,25 @@
+{
+  "schema_version": 3,
+  "revision": 7,
+  "source": "official_component_snapshots",
+  "assets": [
+    {"file": "official_chapter_draft.json"},
+    {"file": "official_quality_review.json"},
+    {"file": "official_revision_final.json"},
+    {"file": "official_mechanical_review.json"},
+    {"file": "official_repetition_review.json"},
+    {"file": "official_structure_pattern_review.json"},
+    {"file": "official_language_pattern_review.json"},
+    {"file": "official_voice_homogeneity_review.json"},
+    {"file": "official_mechanical_fix.json"},
+    {"file": "official_style_samples.json"},
+    {"file": "official_style_profile.json"},
+    {"file": "official_style_adapter.json"},
+    {"file": "official_originality_review.json"},
+    {"file": "official_character_motive.json"},
+    {"file": "official_information_gap.json"},
+    {"file": "official_conflict_chain.json"},
+    {"file": "official_character_review.json"},
+    {"file": "official_dialogue_review.json"}
+  ]
+}

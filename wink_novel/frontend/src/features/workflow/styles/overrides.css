@@ -1,0 +1,155 @@
+/**
+ * Sprint 1–4 全局覆盖 — accent 跟随主题、字号、Dock、Inspector 密度
+ */
+
+/* 导航 accent 跟随主题（替换硬编码紫） */
+.wf-studio-nav-brand-icon {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--wf-accent) 28%, transparent),
+    color-mix(in srgb, var(--wf-accent-light) 14%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--wf-accent) 32%, transparent);
+  color: var(--wf-accent-light);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--wf-accent) 18%, transparent);
+}
+
+.wf-studio-nav-item.is-active {
+  background: var(--wf-accent-soft);
+  border-color: color-mix(in srgb, var(--wf-accent) 30%, var(--wf-border));
+  color: var(--wf-accent-light);
+}
+
+.wf-studio-nav-item.is-active .wf-studio-nav-icon-wrap {
+  background: color-mix(in srgb, var(--wf-accent) 24%, transparent);
+  color: var(--wf-accent-light);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--wf-accent) 28%, transparent);
+}
+
+.wf-studio-nav-promo {
+  border: 1px solid color-mix(in srgb, var(--wf-accent) 24%, var(--wf-border));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--wf-accent) 10%, transparent),
+    color-mix(in srgb, var(--wf-deep) 55%, transparent)
+  );
+}
+
+.wf-studio-nav-promo-title {
+  color: var(--wf-accent-light);
+}
+
+/* 字号底线：工作流 UI 最小 12px（badge 保持 11px） */
+.wf-studio-nav-brand-sub,
+.workflow-palette h4,
+.wf-node-layer-head em,
+.wf-library-subgroup-head em,
+.wf-dock-tab,
+.wf-dock-pane-head em,
+.wf-dock-split-meta,
+.wf-toolbar-hint,
+.wf-canvas-guide-step-hint {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+/* Inspector 密度优化（Sprint 4） */
+.wf-inspector {
+  --insp-l0: 15px;
+  --insp-l1: 13px;
+  --insp-l2: 12px;
+  --insp-l3: 12px;
+  --insp-micro: 11px;
+  --insp-lh: 1.5;
+  --insp-gap: 10px;
+  --insp-gap-lg: 14px;
+}
+
+.wf-inspector .wf-inspector-section-head {
+  min-height: 44px;
+  padding: 11px var(--insp-gap-lg);
+}
+
+.wf-inspector .wf-inspector-field {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.wf-inspector .wf-inspector-field-label {
+  font-size: var(--insp-l2);
+  line-height: var(--insp-lh);
+}
+
+.wf-inspector .wf-inspector-field-hint {
+  font-size: var(--insp-l3);
+  line-height: var(--insp-lh);
+  margin-top: 4px;
+}
+
+/* Dock 响应式高度（Sprint 2） */
+.wf-studio {
+  --wf-dock-height: clamp(120px, 18vh, 200px);
+}
+
+.wf-workbench.is-compact .wf-dock,
+.wf-workbench.is-compact .wf-dock--split {
+  max-height: clamp(112px, 22vh, 168px);
+}
+
+@media (max-width: 1280px) {
+  .wf-studio {
+    --wf-dock-height: clamp(112px, 16vh, 180px);
+  }
+}
+
+@media (max-width: 960px) {
+  .wf-workbench.is-compact .wf-dock,
+  .wf-workbench.is-compact .wf-dock--split {
+    max-height: clamp(100px, 20vh, 140px);
+  }
+
+  .wf-test-run-panel {
+    bottom: calc(clamp(100px, 20vh, 140px) + 12px);
+  }
+
+  .wf-studio-nav-promo-title::after {
+    font-size: 11px;
+  }
+}
+
+/* 搜索高亮跟随 accent */
+.wf-search-hit {
+  background: color-mix(in srgb, var(--wf-accent) 28%, transparent);
+  color: var(--wf-text);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* 节点库 SVG 图标容器 */
+.wf-palette-card-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-palette-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--layer-color, var(--wf-accent));
+}
+
+.wf-palette-card-icon .wf-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* focus 可见性 */
+.wf-studio button:focus-visible,
+.wf-studio [role="button"]:focus-visible,
+.wf-studio input:focus-visible,
+.wf-studio textarea:focus-visible,
+.wf-studio select:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--wf-accent) 65%, transparent);
+  outline-offset: 2px;
+}

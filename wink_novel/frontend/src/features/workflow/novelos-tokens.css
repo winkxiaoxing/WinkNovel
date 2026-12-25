@@ -1,0 +1,153 @@
+/**
+ * NovelOS 主题令牌 — 随主站 html[data-theme] 切换
+ * 默认跟随站点 accent；仅「深邃」主题启用 Cyber 霓虹
+ */
+
+.wf-studio[data-novelos="1"] {
+  /* 站点 → 工作流基础映射 */
+  --wf-bg: var(--bg-base);
+  --wf-surface: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+  --wf-elevated: var(--bg-elevated);
+  --wf-deep: var(--bg-deep);
+  --wf-border: color-mix(in srgb, var(--border) 88%, var(--accent) 12%);
+  --wf-border-strong: color-mix(in srgb, var(--border-mid) 80%, var(--accent) 20%);
+  --wf-text: var(--text-primary);
+  --wf-text-secondary: var(--text-secondary);
+  --wf-text-muted: var(--text-muted);
+  --wf-accent: var(--accent);
+  --wf-accent-hover: var(--accent-hover);
+  --wf-accent-soft: var(--accent-bg);
+  --wf-accent-light: var(--accent-light);
+  --wf-accent-glow: color-mix(in srgb, var(--accent) 40%, transparent);
+  --wf-green: var(--green);
+  --wf-red: var(--red);
+  --wf-red-bg: var(--red-bg);
+  --wf-glass: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+  --wf-glass-border: color-mix(in srgb, var(--border) 75%, var(--accent) 25%);
+  --wf-surface-muted: color-mix(in srgb, var(--bg-surface) 88%, var(--bg-deep) 12%);
+  --wf-surface-hover: color-mix(in srgb, var(--bg-surface) 90%, var(--accent) 10%);
+  --wf-canvas-dot: color-mix(in srgb, var(--text-muted) 22%, transparent);
+  --wf-shadow-glow: 0 0 28px color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 35%), transparent);
+  --wf-card-shadow: 0 8px 28px color-mix(in srgb, var(--shadow) 50%, transparent);
+
+  /* NovelOS 专用（默认继承站点 accent） */
+  --novelos-deep: var(--bg-base);
+  --novelos-mid: color-mix(in srgb, var(--bg-surface) 85%, var(--accent) 15%);
+  --novelos-accent-neon: var(--accent);
+  --novelos-cyan: var(--accent-light);
+  --novelos-flow-a: var(--accent);
+  --novelos-flow-b: var(--accent-light);
+  --novelos-glow-primary: color-mix(in srgb, var(--accent) 45%, transparent);
+  --novelos-glow-secondary: color-mix(in srgb, var(--accent-light) 35%, transparent);
+  --novelos-glass-bg: color-mix(in srgb, var(--bg-deep) 52%, transparent);
+  --novelos-glass-nav: color-mix(in srgb, var(--bg-deep) 48%, transparent);
+  --novelos-card-bg: color-mix(in srgb, var(--bg-surface) 76%, transparent);
+  --novelos-canvas-bg: color-mix(in srgb, var(--bg-deep) 88%, transparent);
+  --novelos-grid-line: color-mix(in srgb, var(--accent) 8%, transparent);
+  --novelos-title-from: var(--text-primary);
+  --novelos-title-mid: var(--accent-light);
+  --novelos-title-to: var(--accent);
+  --novelos-neon-intensity: 0.55;
+  --novelos-ambience-opacity: 0.72;
+  --novelos-star-opacity: 0.4;
+
+  position: relative;
+  isolation: isolate;
+  background: var(--novelos-deep);
+  color: var(--wf-text);
+  transition:
+    background var(--wf-duration-normal, 0.28s) var(--wf-ease-out, ease),
+    color var(--wf-duration-normal, 0.28s) var(--wf-ease-out, ease),
+    border-color var(--wf-duration-normal, 0.28s) var(--wf-ease-out, ease);
+}
+
+/* ── 仅「深邃」：Cyber 霓虹彩蛋 ── */
+html[data-theme="dark"] .wf-studio[data-novelos="1"] {
+  --novelos-deep: #0b1020;
+  --novelos-mid: color-mix(in srgb, var(--accent) 18%, #0b1020);
+  --novelos-accent-neon: #4328ff;
+  --novelos-cyan: #00d2ff;
+  --novelos-flow-a: #4328ff;
+  --novelos-flow-b: #00d2ff;
+  --novelos-glow-primary: rgba(67, 40, 255, 0.45);
+  --novelos-glow-secondary: rgba(0, 210, 255, 0.35);
+  --novelos-glass-bg: rgba(10, 14, 32, 0.55);
+  --novelos-glass-nav: rgba(10, 14, 32, 0.55);
+  --novelos-card-bg: rgba(14, 18, 36, 0.75);
+  --novelos-canvas-bg: rgba(8, 12, 28, 0.88);
+  --novelos-grid-line: rgba(120, 140, 255, 0.08);
+  --novelos-title-from: #eef2ff;
+  --novelos-title-mid: #a5b4fc;
+  --novelos-title-to: #00d2ff;
+  --novelos-neon-intensity: 1;
+  --novelos-ambience-opacity: 1;
+  --novelos-star-opacity: 0.85;
+
+  --wf-border: color-mix(in srgb, var(--accent) 22%, rgba(120, 140, 255, 0.14));
+  --wf-border-strong: color-mix(in srgb, var(--accent) 35%, rgba(120, 140, 255, 0.28));
+  --wf-accent: #6d5cff;
+  --wf-accent-light: #a5b4fc;
+}
+
+/* 夜墨山水：跟随站点青灰 accent，弱霓虹 */
+html[data-theme="night-ink"] .wf-studio[data-novelos="1"] {
+  --novelos-deep: var(--bg-base);
+  --novelos-mid: color-mix(in srgb, var(--bg-surface) 82%, var(--accent) 18%);
+  --novelos-accent-neon: var(--accent);
+  --novelos-cyan: var(--accent-light);
+  --novelos-flow-a: var(--accent);
+  --novelos-flow-b: var(--accent-light);
+  --novelos-neon-intensity: 0.62;
+  --novelos-ambience-opacity: 0.78;
+  --novelos-star-opacity: 0.35;
+  --wf-accent: var(--accent);
+  --wf-accent-light: var(--accent-light);
+}
+
+/* ── 亮色：清朗书案 ── */
+html[data-theme-mode="light"] .wf-studio[data-novelos="1"] {
+  --novelos-deep: var(--bg-base);
+  --novelos-mid: color-mix(in srgb, var(--bg-surface) 92%, var(--accent) 8%);
+  --novelos-cyan: var(--accent);
+  --novelos-flow-a: var(--accent);
+  --novelos-flow-b: color-mix(in srgb, var(--accent-light) 80%, var(--accent) 20%);
+  --novelos-glass-bg: color-mix(in srgb, var(--bg-surface) 86%, transparent);
+  --novelos-glass-nav: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  --novelos-card-bg: color-mix(in srgb, var(--bg-surface) 94%, var(--accent) 6%);
+  --novelos-canvas-bg: color-mix(in srgb, var(--bg-base) 96%, var(--accent) 4%);
+  --novelos-grid-line: color-mix(in srgb, var(--accent) 6%, var(--border) 94%);
+  --novelos-title-from: var(--text-primary);
+  --novelos-title-mid: color-mix(in srgb, var(--accent) 70%, var(--text-primary) 30%);
+  --novelos-title-to: var(--accent);
+  --novelos-neon-intensity: 0.42;
+  --novelos-ambience-opacity: 0.5;
+  --novelos-star-opacity: 0.15;
+
+  --wf-card-shadow: 0 8px 24px color-mix(in srgb, var(--shadow) 35%, transparent);
+}
+
+/* ── 国风：宣纸暖调，弱霓虹 ── */
+html[data-theme-category="guofeng"] .wf-studio[data-novelos="1"] {
+  --novelos-neon-intensity: 0.28;
+  --novelos-ambience-opacity: 0.55;
+  --novelos-star-opacity: 0.1;
+  --novelos-glow-primary: color-mix(in srgb, var(--accent) 22%, transparent);
+  --novelos-glow-secondary: color-mix(in srgb, var(--accent-light) 18%, transparent);
+  --novelos-card-bg: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --novelos-canvas-bg: color-mix(in srgb, var(--bg-base) 94%, var(--accent) 6%);
+  --wf-accent: var(--accent);
+  --wf-accent-light: var(--accent-light);
+}
+
+html[data-theme-category="guofeng"] .wf-studio[data-novelos="1"] .wf-studio-nav-brand-title,
+html[data-theme-category="guofeng"] .wf-studio[data-novelos="1"] .wf-view-head h2 {
+  font-family: var(--theme-font-display, 'Noto Serif SC', serif);
+}
+
+html[data-workflow-studio="1"] {
+  background: var(--bg-base);
+}
+
+html[data-workflow-studio="1"] .app-main--workflow {
+  background: var(--bg-base);
+}

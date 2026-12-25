@@ -1,0 +1,198 @@
+.wf-studio-nav {
+  width: 232px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  border-right: 1px solid var(--wf-border);
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(12px);
+  overflow-y: auto;
+}
+
+.wf-studio-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 16px;
+  margin-bottom: 4px;
+}
+
+.wf-studio-nav-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--wf-accent) 25%, transparent), color-mix(in srgb, var(--wf-accent-light) 15%, transparent));
+  border: 1px solid color-mix(in srgb, var(--wf-accent) 30%, transparent);
+  color: var(--wf-accent-light);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--wf-accent) 15%, transparent);
+}
+
+.wf-studio-nav-brand-title {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.wf-studio-nav-brand-sub {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wf-text-muted);
+  margin-top: 2px;
+}
+
+.wf-studio-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 6px;
+}
+
+.wf-studio-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--wf-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.wf-studio-nav-item:hover {
+  background: var(--wf-surface-hover);
+  border-color: var(--wf-border);
+}
+
+.wf-studio-nav-item.is-active {
+  background: var(--wf-accent-soft);
+  border-color: color-mix(in srgb, var(--wf-accent) 28%, transparent);
+  color: var(--wf-accent-light);
+}
+
+.wf-studio-nav-item.is-active .wf-studio-nav-icon-wrap {
+  background: color-mix(in srgb, var(--wf-accent) 22%, transparent);
+  color: var(--wf-accent-light);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--wf-accent) 25%, transparent);
+}
+
+.wf-studio-nav-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--wf-surface);
+  color: var(--wf-text-muted);
+  transition: inherit;
+}
+
+.wf-studio-nav-label-short {
+  display: none;
+}
+
+.wf-studio-nav-promo {
+  position: relative;
+  margin-top: auto;
+  padding: 14px;
+  border-radius: var(--wf-radius);
+  border: 1px solid color-mix(in srgb, var(--wf-accent) 22%, transparent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--wf-accent) 10%, transparent), rgba(30, 27, 75, 0.4));
+  overflow: hidden;
+}
+
+.wf-studio-nav-promo-glow {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--wf-accent-glow), transparent 70%);
+  pointer-events: none;
+}
+
+.wf-studio-nav-promo-title {
+  position: relative;
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+
+.wf-studio-nav-promo p {
+  position: relative;
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--wf-text-muted);
+  line-height: 1.45;
+}
+
+.wf-promo-link {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--wf-accent-light);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wf-promo-link:hover {
+  color: #ede9fe;
+}
+
+.wf-studio-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.wf-studio-main > .wf-view,
+.wf-studio-main > .wf-workbench {
+  flex: 1;
+  min-height: 0;
+}
+
+.wf-flash {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(30, 27, 75, 0.92);
+  border: 1px solid color-mix(in srgb, var(--wf-accent) 35%, transparent);
+  color: #e9d5ff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  animation: wf-flash-in 0.25s ease;
+}
+
+@keyframes wf-flash-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* —— 画布工具栏 —— */

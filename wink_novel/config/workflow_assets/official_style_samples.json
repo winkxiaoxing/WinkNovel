@@ -1,0 +1,39 @@
+{
+  "id": "official_style_samples",
+  "name": "风格样本输入",
+  "nodeType": "style_samples",
+  "rootGroup": "input",
+  "description": "输入有权使用的风格参考片段，仅沿局部连线传递。",
+  "genre": "general",
+  "folderId": "",
+  "config": {
+    "sample_text": "",
+    "max_chars": 30000,
+    "function_definition": {
+      "objective": "提供用户有权使用的风格参考片段，并只沿显式局部连线交给需要分析样本的节点。",
+      "success_criteria": [
+        "样本非空",
+        "长度受控",
+        "不进入全局上下文",
+        "内容不被输入节点改写"
+      ],
+      "fact_boundary": "样本只用于分析可观察写作特征，不代表当前小说已经发生的事实。",
+      "output_contract": "原样或按长度上限首尾保留的风格样本文本。"
+    },
+    "prompt_version": "official-v9.0"
+  },
+  "favorite": false,
+  "schema_version": 2,
+  "revision": 5,
+  "source": "official",
+  "isOfficial": true,
+  "catalog_visible": true,
+  "featured": false,
+  "origin": {
+    "template_id": "preset_style_transfer",
+    "workflow_name": "大神风格模仿流",
+    "node_id": "n_style_samples"
+  },
+  "created_at": "",
+  "updated_at": ""
+}

@@ -1,0 +1,673 @@
+/* ── 主题：配色变量 + 主页大标题（每套主题独立）────────── */
+
+/* 主页容器：国风布局与排版 */
+.home-landing[class*='home-landing--'] {
+  transition: color 0.35s ease, background-color 0.35s ease;
+}
+
+.home-landing--guofeng {
+  color: var(--text-primary);
+}
+
+.home-landing--guofeng .landing-hero-title {
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  letter-spacing: 0.02em;
+}
+
+.home-landing--guofeng .landing-section-paper {
+  background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+.home-landing--guofeng .landing-muted {
+  color: var(--text-muted);
+}
+
+.home-landing--guofeng .landing-chip {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  color: var(--text-secondary);
+}
+
+.home-landing--guofeng .landing-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.home-landing--guofeng .landing-kicker {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+  color: var(--text-muted);
+}
+
+.home-landing--guofeng .landing-genre {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+  color: var(--text-secondary);
+}
+
+.home-landing--guofeng .landing-workflow-step {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--shadow) 40%, transparent);
+}
+
+.home-landing--guofeng .landing-workflow-step-title {
+  color: var(--text-primary);
+}
+
+.home-landing--guofeng .landing-workflow-step-hint {
+  color: var(--text-muted);
+}
+
+.home-landing--guofeng .landing-section-muted {
+  color: var(--text-muted);
+}
+
+/* ── 主页全页（非仅首屏）：工作流 / 功能块 / 页脚 ─────── */
+.home-landing {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}
+
+html[data-home-landing="1"][data-theme-bg="1"] .home-landing {
+  background-image: var(--theme-bg-image);
+  background-size: cover;
+  background-position: right bottom;
+  background-attachment: fixed;
+}
+
+html[data-home-landing="1"][data-theme-bg="1"] .home-landing::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--theme-bg-overlay);
+}
+
+.home-landing > section,
+.home-landing > footer {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-section-paper {
+  background: color-mix(in srgb, var(--bg-surface) 94%, var(--bg-base));
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+.home-landing .landing-feature-section {
+  border-top: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 8%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 58%),
+    radial-gradient(ellipse 65% 45% at 88% 92%, color-mix(in srgb, var(--blue) 10%, transparent), transparent 52%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg-base) 96%, transparent) 0%,
+      color-mix(in srgb, var(--bg-surface) 90%, var(--bg-base)) 45%,
+      var(--bg-base) 100%
+    );
+}
+
+.home-landing .landing-feature-kicker {
+  color: var(--text-muted);
+  font-family: var(--theme-font-display, inherit);
+}
+
+.home-landing .landing-feature-title {
+  color: var(--text-primary);
+  font-family: var(--theme-font-display, 'Noto Serif SC', serif);
+}
+
+.home-landing .landing-feature-subtitle {
+  color: var(--text-secondary);
+}
+
+.home-landing .landing-feature-desc {
+  color: var(--text-muted);
+}
+
+.home-landing .landing-feature-card {
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--shadow) 45%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.home-landing .landing-feature-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.home-landing .landing-feature-card-line {
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.home-landing .landing-feature-card-text {
+  color: var(--text-secondary);
+}
+
+.home-landing .landing-workflow-arrow {
+  color: color-mix(in srgb, var(--text-faint) 80%, transparent);
+}
+
+.home-landing .landing-scroll-hint-btn {
+  border-color: color-mix(in srgb, var(--border) 75%, transparent);
+  /* background: color-mix(in srgb, var(--bg-surface) 80%, transparent); */
+  color: var(--text-secondary);
+}
+
+.home-landing--basic .landing-workflow-step {
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 85%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow) 35%, transparent);
+}
+
+.home-landing--basic .landing-workflow-step-title {
+  color: var(--text-primary);
+}
+
+.home-landing--basic .landing-workflow-step-hint {
+  color: var(--text-muted);
+}
+
+.home-landing--basic .landing-section-muted {
+  color: var(--text-muted);
+}
+
+.home-landing--guofeng .landing-btn-primary {
+  background: var(--text-primary);
+  color: var(--bg-base);
+  border: 1px solid var(--text-primary);
+}
+
+.home-landing--guofeng .landing-btn-primary:hover {
+  background: color-mix(in srgb, var(--text-primary) 90%, var(--accent) 10%);
+}
+
+.home-landing--guofeng .landing-btn-secondary {
+  border: 1px solid color-mix(in srgb, var(--text-primary) 22%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  color: var(--text-secondary);
+}
+
+.home-landing--guofeng .landing-btn-secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg-base);
+}
+
+.home-landing--night-ink .landing-btn-primary {
+  background: color-mix(in srgb, var(--accent) 85%, var(--bg-deep));
+  color: var(--bg-deep);
+  border-color: var(--accent);
+}
+
+.home-landing--night-ink .landing-btn-primary:hover {
+  background: var(--accent-light);
+}
+
+.home-landing--night-ink .landing-btn-secondary {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 55%, transparent);
+  color: var(--text-secondary);
+}
+
+.home-landing--night-ink .landing-btn-secondary:hover {
+  background: var(--accent-bg2);
+  color: var(--text-primary);
+}
+
+/* 基础主题：全页底色走 --bg-base，首屏光晕保留 */
+.home-landing--dark {
+  color: #e8eef8;
+}
+
+.home-landing--light {
+  color: #17253d;
+}
+
+.home-landing--basic .landing-hero-orb-a {
+  background: var(--theme-orb-1);
+}
+.home-landing--basic .landing-hero-orb-b {
+  background: var(--theme-orb-2);
+}
+.home-landing--basic .landing-hero-orb-c {
+  background: var(--theme-orb-3);
+}
+
+.home-landing--basic .landing-hero-bg-mesh {
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--theme-mix-light) 65%, transparent), transparent 40%),
+    radial-gradient(circle at 78% 20%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 36%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--bg-base) 88%, var(--theme-mix-light)), var(--bg-base));
+}
+
+.home-landing--basic .landing-chip-nav {
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 65%, transparent);
+  color: var(--text-secondary);
+}
+
+.home-landing--basic .landing-chip-nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.home-landing--basic .landing-btn-cta {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 80%, var(--theme-mix-light)),
+    var(--accent)
+  );
+  color: var(--theme-mix-light);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.home-landing--basic .landing-btn-ghost-cta {
+  border-color: color-mix(in srgb, var(--border) 75%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 70%, transparent);
+  color: var(--text-secondary);
+}
+
+.home-landing--guofeng .landing-hero-line2 {
+  display: inline-block;
+}
+
+.landing-tip-title-grid {
+  display: grid;
+  width: min(48rem, 100%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 1.45rem auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.home-landing--guofeng .landing-tip-title-grid {
+  margin-left: 0;
+}
+
+.landing-tip-title-grid li {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0.76rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--border) 78%, var(--accent) 22%);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--bg-surface) 76%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--shadow) 34%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.landing-tip-title-grid li > span {
+  position: absolute;
+  left: 0.95rem;
+  flex: 0 0 auto;
+  color: color-mix(in srgb, var(--accent) 76%, var(--text-muted));
+  font-size: 0.72rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-tip-title-grid strong {
+  width: 100%;
+  overflow: hidden;
+  padding: 0 1.65rem;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .landing-tip-title-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── 主页大标题：每主题独立气质 ─────────────────────────── */
+.landing-hero-title {
+  font-family: var(--theme-font-display, 'Noto Serif SC', serif);
+}
+
+.home-landing--basic .landing-hero-title {
+  font-family: var(--theme-font-display, system-ui, sans-serif);
+}
+
+/* 深邃 */
+.home-landing--dark .landing-hero-title {
+  background: linear-gradient(165deg, #f0f4ff 0%, #9eb8ff 42%, #4f8cff 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 28px rgba(79, 140, 255, 0.22));
+}
+.home-landing--dark .landing-hero-line2 {
+  background: linear-gradient(90deg, #8fb6ff, #c8d8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 清朗 */
+.home-landing--light .landing-hero-title {
+  background: linear-gradient(165deg, #0f2848 0%, #2a4a8a 38%, #2f6fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.home-landing--light .landing-hero-line2 {
+  color: var(--accent);
+}
+
+/* 墨纸金韵 */
+.home-landing--mojing-paper .landing-hero-title {
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+}
+.home-landing--mojing-paper .landing-hero-line2 {
+  background: linear-gradient(92deg, #8a6428 0%, #c89a55 45%, #b78a3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 宣纸墨韵 */
+.home-landing--ink-paper .landing-hero-title {
+  color: #1d1812;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.home-landing--ink-paper .landing-hero-line2 {
+  color: #5c4a32;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  padding-bottom: 0.12em;
+}
+
+/* 烟霞山居 */
+.home-landing--mist-mountain .landing-hero-title {
+  color: #1a2e38;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 24px rgba(90, 140, 170, 0.25);
+}
+.home-landing--mist-mountain .landing-hero-line2 {
+  background: linear-gradient(90deg, #3d6a7a, #5a8a9a, #7ab0c0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 竹影清风 */
+.home-landing--bamboo-grove .landing-hero-title {
+  color: #1a3020;
+  letter-spacing: 0.1em;
+}
+.home-landing--bamboo-grove .landing-hero-line2 {
+  color: #2d6a4a;
+  position: relative;
+  padding-left: 0.5em;
+}
+.home-landing--bamboo-grove .landing-hero-line2::before {
+  content: '丨';
+  position: absolute;
+  left: -0.15em;
+  color: color-mix(in srgb, var(--accent) 70%, transparent);
+  font-weight: 400;
+}
+
+/* 暮山胭脂 */
+.home-landing--crimson-dusk .landing-hero-title {
+  color: #4a2830;
+  letter-spacing: 0.07em;
+}
+.home-landing--crimson-dusk .landing-hero-line2 {
+  background: linear-gradient(95deg, #a63d50 0%, #c45a68 50%, #d87888 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 夜墨山水 */
+.home-landing--night-ink .landing-hero-title {
+  color: #e8eef8;
+  text-shadow: 0 0 40px rgba(122, 154, 184, 0.35);
+  letter-spacing: 0.1em;
+}
+.home-landing--night-ink .landing-hero-line2 {
+  color: #a8c0d8;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+}
+
+/* 国风暗色 hero 遮罩随主题 */
+.home-landing--night-ink .landing-hero-overlay-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 14, 24, 0.92) 0%,
+    rgba(8, 14, 24, 0.75) 45%,
+    rgba(8, 14, 24, 0.35) 100%
+  ) !important;
+}
+
+/* ── 国风主题配色（各页 html[data-theme] 均生效）────────── */
+html[data-theme="mojing-paper"] {
+  --theme-bg-image: url('/themes/scroll-paper.png');
+  --theme-bg-overlay: linear-gradient(
+    180deg,
+    rgba(244, 236, 216, 0.78) 0%,
+    rgba(244, 236, 216, 0.88) 55%,
+    rgba(244, 236, 216, 0.92) 100%
+  );
+  --bg-base: #f4ecd8;
+  --bg-surface: #fcfaf5;
+  --bg-elevated: #f8f4ea;
+  --bg-deep: #f0e8d8;
+  --border: #d4c4a8;
+  --border-mid: #c4b49c;
+  --text-primary: #1d1a14;
+  --text-secondary: #4a3a25;
+  --text-muted: #6f5d44;
+  --text-faint: #8a7b63;
+  --accent: #b78a3d;
+  --accent-hover: #9c7530;
+  --accent-light: #c89a55;
+  --accent-bg: rgba(183, 138, 61, 0.14);
+  --accent-bg2: rgba(183, 138, 61, 0.22);
+  --green: #41612d;
+  --green-bg: #e8f0e4;
+  --blue: #5a6a7a;
+  --red: #9f3f32;
+  --red-bg: #f8ece8;
+  --shadow: #1d181218;
+  --chip-bg: #f5f0e6;
+  --log-bg: #faf6ec;
+  --panel: var(--bg-surface);
+}
+
+/* ── 宣纸墨韵 ───────────────────────────────────────────── */
+html[data-theme="ink-paper"] {
+  --theme-bg-image: url('/themes/ink-paper.png');
+  --theme-bg-overlay: linear-gradient(
+    180deg,
+    rgba(245, 240, 230, 0.75) 0%,
+    rgba(239, 230, 212, 0.85) 100%
+  );
+  --bg-base: #f5f0e6;
+  --bg-surface: #fffdf8;
+  --bg-elevated: #faf6ee;
+  --bg-deep: #f0eadc;
+  --border: #d4c8b4;
+  --border-mid: #c4b49c;
+  --text-primary: #1d1812;
+  --text-secondary: #4a3a25;
+  --text-muted: #6f5d44;
+  --text-faint: #8a7b63;
+  --accent: #8a6a2e;
+  --accent-hover: #735828;
+  --accent-light: #a67c52;
+  --accent-bg: rgba(138, 106, 46, 0.12);
+  --accent-bg2: rgba(138, 106, 46, 0.18);
+  --green: #4a7c59;
+  --green-bg: #e8f0ea;
+  --blue: #5a7a8c;
+  --red: #a63d3d;
+  --red-bg: #f8ecec;
+  --shadow: #3d352820;
+  --chip-bg: #f5efe5;
+  --log-bg: #fcfaf5;
+  --panel: var(--bg-surface);
+}
+
+/* ── 烟霞山居 ───────────────────────────────────────────── */
+html[data-theme="mist-mountain"] {
+  --theme-bg-image: url('/themes/mist-mountain.png');
+  --theme-bg-overlay: linear-gradient(
+    180deg,
+    rgba(220, 232, 239, 0.72) 0%,
+    rgba(200, 220, 232, 0.86) 100%
+  );
+  --bg-base: #e8f0f4;
+  --bg-surface: #f8fcff;
+  --bg-elevated: #eef6fa;
+  --bg-deep: #dce8ef;
+  --border: #b8ccd8;
+  --border-mid: #9ab0c0;
+  --text-primary: #1a2e38;
+  --text-secondary: #3d5560;
+  --text-muted: #5a7280;
+  --text-faint: #7a92a0;
+  --accent: #3d6a7a;
+  --accent-hover: #2f5868;
+  --accent-light: #5a8a9a;
+  --accent-bg: rgba(61, 106, 122, 0.12);
+  --accent-bg2: rgba(61, 106, 122, 0.2);
+  --green: #3d7a68;
+  --green-bg: #e8f4f0;
+  --blue: #4a7a9a;
+  --red: #a64a4a;
+  --red-bg: #f8ecec;
+  --shadow: #1a304018;
+  --chip-bg: #e8f2f8;
+  --log-bg: #f5fafc;
+  --panel: var(--bg-surface);
+}
+
+/* ── 竹影清风 ───────────────────────────────────────────── */
+html[data-theme="bamboo-grove"] {
+  --theme-bg-image: url('/themes/bamboo-grove.png');
+  --theme-bg-overlay: linear-gradient(
+    180deg,
+    rgba(232, 240, 230, 0.72) 0%,
+    rgba(212, 228, 208, 0.86) 100%
+  );
+  --bg-base: #e8f2e6;
+  --bg-surface: #f8fcf6;
+  --bg-elevated: #eef8ea;
+  --bg-deep: #e0ece0;
+  --border: #b8d0b4;
+  --border-mid: #9ab898;
+  --text-primary: #1a3020;
+  --text-secondary: #3d5c42;
+  --text-muted: #5a7a60;
+  --text-faint: #7a9a80;
+  --accent: #2d6a4a;
+  --accent-hover: #245a3e;
+  --accent-light: #40916c;
+  --accent-bg: rgba(45, 106, 74, 0.12);
+  --accent-bg2: rgba(45, 106, 74, 0.2);
+  --green: #2d6a4a;
+  --green-bg: #d8f0e0;
+  --blue: #4a7a8c;
+  --red: #a64a4a;
+  --red-bg: #f8ecec;
+  --shadow: #1a302018;
+  --chip-bg: #e8f4e6;
+  --log-bg: #f5fcf4;
+  --panel: var(--bg-surface);
+}
+
+/* ── 暮山胭脂 ───────────────────────────────────────────── */
+html[data-theme="crimson-dusk"] {
+  --theme-bg-image: url('/themes/crimson-dusk.png');
+  --theme-bg-overlay: linear-gradient(
+    180deg,
+    rgba(248, 228, 216, 0.7) 0%,
+    rgba(232, 184, 160, 0.82) 100%
+  );
+  --bg-base: #f2e4dc;
+  --bg-surface: #fff9f6;
+  --bg-elevated: #faf0ea;
+  --bg-deep: #f0e0d8;
+  --border: #d8b8a8;
+  --border-mid: #c49888;
+  --text-primary: #3a2028;
+  --text-secondary: #6a4048;
+  --text-muted: #8a5860;
+  --text-faint: #a87880;
+  --accent: #a63d50;
+  --accent-hover: #8a3040;
+  --accent-light: #c45a68;
+  --accent-bg: rgba(166, 61, 80, 0.12);
+  --accent-bg2: rgba(166, 61, 80, 0.2);
+  --green: #5a7a5a;
+  --green-bg: #e8f0e8;
+  --blue: #6a5a8a;
+  --red: #b83d3d;
+  --red-bg: #fce8e8;
+  --shadow: #3a182820;
+  --chip-bg: #fceee8;
+  --log-bg: #fff9f6;
+  --panel: var(--bg-surface);
+}
+
+/* ── 夜墨山水 ───────────────────────────────────────────── */
+html[data-theme="night-ink"] {
+  --theme-bg-image: url('/themes/night-ink.png');
+  --theme-bg-overlay: linear-gradient(
+    180deg,
+    rgba(10, 18, 32, 0.65) 0%,
+    rgba(14, 24, 40, 0.82) 100%
+  );
+  --bg-base: #0c1420;
+  --bg-surface: #121c2c;
+  --bg-elevated: #162234;
+  --bg-deep: #0a1018;
+  --border: #2a3a52;
+  --border-mid: #3a4a68;
+  --text-primary: #e8eef8;
+  --text-secondary: #a8b8c8;
+  --text-muted: #7a8aa0;
+  --text-faint: #5a6a80;
+  --accent: #7a9ab8;
+  --accent-hover: #6a8aa8;
+  --accent-light: #a8c0d8;
+  --accent-bg: rgba(122, 154, 184, 0.15);
+  --accent-bg2: rgba(122, 154, 184, 0.22);
+  --green: #5a9a78;
+  --green-bg: #1a3028;
+  --blue: #6a9ac8;
+  --red: #c87878;
+  --red-bg: #2a1818;
+  --shadow: #0204088a;
+  --chip-bg: #141e30;
+  --log-bg: #0c121c;
+  --panel: var(--bg-surface);
+}
+
+html[data-home-landing="1"][data-theme-category="guofeng"] .app-header {
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+}

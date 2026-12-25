@@ -1,0 +1,20 @@
+/* Workflow styles — modular imports */
+@import './legacy-editor.css';
+@import './studio-tokens.css';
+@import './studio-shell.css';
+@import './canvas-toolbar.css';
+@import './workbench-layout.css';
+@import './inspector-base.css';
+@import './subviews.css';
+@import './responsive.css';
+@import './product-ext.css';
+@import './dock.css';
+@import './run-history.css';
+@import './studio-brand.css';
+@import './workbench-v2.css';
+@import './visual-v3.css';
+@import './inspector-typography.css';
+@import './market-cards.css';
+@import './strategy-bar.css';
+@import './node-library.css';
+@import './writing-run.css';

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8f0dc"/>
+      <stop offset="50%" stop-color="#f4ecd8"/>
+      <stop offset="100%" stop-color="#ebe0c8"/>
+    </linearGradient>
+    <linearGradient id="scroll" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4c4a0"/>
+      <stop offset="100%" stop-color="#b8a078"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#paper)"/>
+  <!-- subtle paper grain -->
+  <rect width="1920" height="1080" fill="#8a7b63" opacity="0.03"/>
+  <!-- right: open scroll / book stack -->
+  <g transform="translate(1180, 120)" opacity="0.92">
+    <ellipse cx="320" cy="820" rx="280" ry="40" fill="#1d1a14" opacity="0.08"/>
+    <path d="M80 80 Q40 80 40 120 L40 780 Q40 820 80 820 L520 820 Q560 820 560 780 L560 120 Q560 80 520 80 Z" fill="url(#scroll)" stroke="#8a6a3a" stroke-width="2"/>
+    <path d="M100 100 L100 760 L520 760 L520 100 Z" fill="#faf6ec" opacity="0.95"/>
+    <path d="M120 140 L480 140" stroke="#c4b49c" stroke-width="1" opacity="0.5"/>
+    <path d="M120 200 L460 200" stroke="#d4c8b4" stroke-width="0.8" opacity="0.4"/>
+    <path d="M120 260 L440 260" stroke="#d4c8b4" stroke-width="0.8" opacity="0.35"/>
+    <path d="M120 320 L450 320" stroke="#d4c8b4" stroke-width="0.8" opacity="0.35"/>
+    <path d="M120 380 L420 380" stroke="#d4c8b4" stroke-width="0.8" opacity="0.3"/>
+    <path d="M120 440 L455 440" stroke="#d4c8b4" stroke-width="0.8" opacity="0.3"/>
+    <circle cx="300" cy="200" r="28" fill="none" stroke="#b78a3d" stroke-width="1.5" opacity="0.35"/>
+    <text x="300" y="208" text-anchor="middle" font-family="serif" font-size="22" fill="#8a6a2e" opacity="0.5">¨</text>
+  </g>
+  <!-- left: soft ink wash mountains (faint) -->
+  <path d="M0 700 Q200 580 400 650 T800 600 L0 600 Z" fill="#8a7b63" opacity="0.08"/>
+  <path d="M0 780 Q150 680 350 740 T700 700 L0 700 Z" fill="#6b5f4f" opacity="0.1"/>
+  <!-- gold accent line -->
+  <rect x="0" y="0" width="6" height="1080" fill="#b78a3d" opacity="0.25"/>
+</svg>

@@ -1,0 +1,120 @@
+/**
+ * Sprint 4 — 统一动效曲线与过渡
+ */
+
+.wf-studio {
+  --wf-duration-fast: 0.15s;
+  --wf-duration-normal: 0.28s;
+  --wf-duration-slow: 0.38s;
+  --wf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --wf-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Studio 主视图切换 */
+.wf-studio-main {
+  animation: wf-view-enter var(--wf-duration-normal) var(--wf-ease-out) both;
+}
+
+@keyframes wf-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wf-studio-nav-item {
+  transition:
+    background var(--wf-duration-fast) var(--wf-ease-out),
+    border-color var(--wf-duration-fast) var(--wf-ease-out),
+    color var(--wf-duration-fast) var(--wf-ease-out),
+    box-shadow var(--wf-duration-fast) var(--wf-ease-out);
+}
+
+.wf-workbench-library,
+.wf-inspector {
+  transition:
+    opacity var(--wf-duration-normal) var(--wf-ease-out),
+    transform var(--wf-duration-normal) var(--wf-ease-out);
+}
+
+.wf-modal-backdrop {
+  animation: wf-backdrop-in var(--wf-duration-normal) var(--wf-ease-out) both;
+}
+
+.wf-modal {
+  animation: wf-modal-in var(--wf-duration-normal) var(--wf-ease-out) both;
+}
+
+@keyframes wf-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wf-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.wf-floating-toast {
+  animation: wf-toast-in var(--wf-duration-normal) var(--wf-ease-out) both;
+}
+
+@keyframes wf-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wf-dock {
+  transition: max-height var(--wf-duration-normal) var(--wf-ease-out);
+}
+
+.wf-inspector-section-head {
+  transition: background var(--wf-duration-fast) var(--wf-ease-out);
+}
+
+.wf-palette-card {
+  transition:
+    border-color var(--wf-duration-fast) var(--wf-ease-out),
+    box-shadow var(--wf-duration-fast) var(--wf-ease-out),
+    transform var(--wf-duration-fast) var(--wf-ease-out);
+}
+
+.wf-palette-card:hover {
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-studio-main,
+  .wf-modal-backdrop,
+  .wf-modal,
+  .wf-floating-toast {
+    animation: none !important;
+  }
+
+  .wf-workbench-library,
+  .wf-inspector,
+  .wf-dock,
+  .wf-palette-card {
+    transition: none !important;
+  }
+
+  .wf-palette-card:hover {
+    transform: none;
+  }
+}

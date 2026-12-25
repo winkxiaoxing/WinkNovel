@@ -1,0 +1,200 @@
+{
+  "memory_system": {
+    "snapshot_interval": 50,
+    "archive_interval": 100,
+    "entity_inactive_window": 100,
+    "cooling_window": 6,
+    "cold_window": 12,
+    "recent_full_chapters": 3,
+    "recent_summary_chapters": 5,
+    "recent_key_info_chapters": 8,
+    "max_entity_timeline_entries": 10,
+    "importance_cooling_multiplier": {
+      "core": 0,
+      "major": 2,
+      "minor": 0.8
+    },
+    "max_timeline_entries": 50,
+    "timeline_compress_keep": 10,
+    "foreshadow_dormant_window": 15,
+    "max_active_foreshadows": 10
+  },
+  "generation": {
+    "max_retries": 5,
+    "chapter_word_count": {
+      "min": 2430,
+      "target": 2700,
+      "max": 2970
+    },
+    "writing_style": "口语化强代入",
+    "enable_logic_check": false,
+    "logic_check_strict": false,
+    "plan_chapter_count": 2
+  },
+  "agent_injection": {
+    "volume_outline": {
+      "大纲": {
+        "enabled": true
+      },
+      "当前卷名": {
+        "enabled": true
+      },
+      "当前卷章节范围": {
+        "enabled": true
+      },
+      "最近状态追踪": {
+        "enabled": true,
+        "count": 10
+      },
+      "本卷基本信息": {
+        "enabled": false
+      },
+      "活跃实体摘要": {
+        "enabled": false
+      },
+      "冷却实体摘要": {
+        "enabled": false
+      },
+      "未回收伏笔": {
+        "enabled": false
+      }
+    },
+    "block_outline": {
+      "大纲": {
+        "enabled": true
+      },
+      "本块对应剧情块": {
+        "enabled": true
+      },
+      "本卷基本信息": {
+        "enabled": true
+      },
+      "剧情块序号": {
+        "enabled": false
+      },
+      "段尾主角修为": {
+        "enabled": false
+      },
+      "前序剧情块提要": {
+        "enabled": true
+      },
+      "后续剧情块提要": {
+        "enabled": false
+      },
+      "活跃实体摘要": {
+        "enabled": true
+      },
+      "冷却实体摘要": {
+        "enabled": true
+      },
+      "最近状态追踪": {
+        "enabled": true,
+        "count": 10
+      },
+      "未回收伏笔": {
+        "enabled": true
+      },
+      "最大跨越章节数": {
+        "enabled": false,
+        "count": 20
+      },
+      "章节号列表预览条数": {
+        "enabled": true,
+        "count": 5
+      }
+    },
+    "writer": {
+      "大纲": {
+        "enabled": true
+      },
+      "本章块内写作指引": {
+        "enabled": true
+      },
+      "块纲章节列表预览条数": {
+        "enabled": false,
+        "count": 5
+      },
+      "本章章节卡": {
+        "enabled": true
+      },
+      "本卷基本信息": {
+        "enabled": false
+      },
+      "最近状态追踪": {
+        "enabled": true,
+        "count": 10
+      },
+      "活跃实体": {
+        "enabled": true
+      },
+      "已解锁世界秘闻": {
+        "enabled": false
+      },
+      "终结实体警告": {
+        "enabled": true,
+        "count": 50
+      },
+      "完整前文": {
+        "enabled": true,
+        "count": 1
+      },
+      "冷却实体摘要": {
+        "enabled": false
+      }
+    },
+    "quality_check": {
+      "最近状态追踪": {
+        "enabled": true,
+        "count": 5
+      },
+      "活跃实体": {
+        "enabled": true
+      },
+      "冷却实体摘要": {
+        "enabled": true
+      },
+      "完整前文": {
+        "enabled": true,
+        "count": 2
+      }
+    },
+    "state_update": {
+      "活跃实体": {
+        "enabled": true
+      },
+      "冷却实体摘要": {
+        "enabled": true
+      },
+      "最近状态追踪": {
+        "enabled": true,
+        "count": 5
+      },
+      "上章摘要": {
+        "enabled": false
+      }
+    }
+  },
+  "file_management": {
+    "auto_backup": true,
+    "backup_interval": 5,
+    "keep_drafts": true,
+    "compress_old_backups": true
+  },
+  "logging": {
+    "level": "INFO",
+    "log_to_file": true,
+    "log_file": "logs/novel_generation.log",
+    "max_log_size": "10MB",
+    "backup_count": 5
+  },
+  "output": {
+    "chapter_format": "txt",
+    "include_metadata": true,
+    "generate_html": false,
+    "generate_epub": false
+  },
+  "llm": {
+    "provider": "deepseek",
+    "agent_models": {}
+  }
+}

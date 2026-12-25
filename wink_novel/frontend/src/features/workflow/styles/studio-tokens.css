@@ -1,0 +1,74 @@
+/* ========== 工作流工作室 ========== */
+
+.wf-studio {
+  --wf-bg: var(--bg-base);
+  --wf-surface: var(--bg-surface);
+  --wf-elevated: var(--bg-elevated);
+  --wf-deep: var(--bg-deep);
+  --wf-border: var(--border);
+  --wf-border-mid: var(--border-mid);
+  --wf-text: var(--text-primary);
+  --wf-text-secondary: var(--text-secondary);
+  --wf-text-muted: var(--text-muted);
+  --wf-accent: var(--accent);
+  --wf-accent-hover: var(--accent-hover);
+  --wf-accent-soft: var(--accent-bg);
+  --wf-accent-soft2: var(--accent-bg2);
+  --wf-accent-light: var(--accent-light);
+  --wf-accent-glow: color-mix(in srgb, var(--accent) 35%, transparent);
+  --wf-green: var(--green);
+  --wf-red: var(--red);
+  --wf-red-bg: var(--red-bg);
+  --wf-shadow-sm: 0 1px 3px color-mix(in srgb, var(--shadow) 35%, transparent);
+  --wf-shadow-md: 0 4px 14px color-mix(in srgb, var(--shadow) 45%, transparent);
+  --wf-shadow-lg: 0 12px 40px color-mix(in srgb, var(--shadow) 55%, transparent);
+  --wf-shadow-glow: 0 0 24px var(--wf-accent-glow);
+  --wf-radius: 12px;
+  --wf-radius-sm: 8px;
+  --wf-radius-lg: 16px;
+  --wf-canvas-dot: color-mix(in srgb, var(--border-mid) 55%, transparent);
+  --wf-surface-hover: color-mix(in srgb, var(--bg-surface) 90%, var(--text-primary) 10%);
+  --wf-surface-muted: color-mix(in srgb, var(--bg-surface) 85%, var(--bg-deep) 15%);
+  --wf-border-strong: var(--border-mid);
+  --wf-glass: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+  --wf-glass-border: color-mix(in srgb, var(--border) 70%, var(--accent) 30%);
+  --wf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --wf-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --wf-layer-creative: #f59e0b;
+  --wf-layer-planning: #8b5cf6;
+  --wf-layer-creation: #6366f1;
+  --wf-layer-optimization: #14b8a6;
+  --wf-layer-inspection: #ef4444;
+  --wf-layer-control: #f97316;
+  --wf-layer-output: #10b981;
+  --wf-dock-height: clamp(120px, 18vh, 200px);
+  --wf-panel-top: clamp(0px, 4vh, 48px);
+  --wf-market-pad: clamp(12px, 1.6vw, 22px);
+  --wf-market-gap: clamp(14px, 2vw, 28px);
+  --wf-market-card-min: clamp(220px, 24vw, 300px);
+
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  color: var(--wf-text);
+  background: var(--wf-bg);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.wf-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.wf-studio-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* —— 左侧导航 —— */

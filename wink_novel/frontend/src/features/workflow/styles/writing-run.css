@@ -1,0 +1,1286 @@
+/* 小说写作页：单行运行记录 + 可分区调整的运行画布 */
+
+.wf-writing-rail {
+  --wfr-accent: var(--accent, #4f8cff);
+  --wfr-ok: var(--green, #34c759);
+  --wfr-err: var(--red, #f87171);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 7px 8px 7px 7px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.12)) 88%, transparent);
+  background: color-mix(in srgb, var(--bg-surface, #0e1422) 90%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text-primary, #fff) 4%, transparent) inset;
+}
+
+.wf-writing-rail.is-running {
+  border-color: color-mix(in srgb, var(--wfr-accent) 30%, var(--border-mid, rgba(255, 255, 255, 0.12)));
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--wfr-accent) 7%, transparent), transparent 48%),
+    color-mix(in srgb, var(--bg-surface, #0e1422) 92%, transparent);
+}
+
+.wf-writing-rail.is-success {
+  border-color: color-mix(in srgb, var(--wfr-ok) 32%, transparent);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--wfr-ok) 7%, transparent), transparent 48%),
+    color-mix(in srgb, var(--bg-surface, #0e1422) 92%, transparent);
+}
+
+.wf-writing-rail.is-error {
+  border-color: color-mix(in srgb, var(--wfr-err) 38%, transparent);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--wfr-err) 7%, transparent), transparent 48%),
+    color-mix(in srgb, var(--bg-surface, #0e1422) 92%, transparent);
+}
+
+.wf-writing-rail.is-stopped {
+  border-color: color-mix(in srgb, #f59e0b 34%, transparent);
+}
+
+.wf-writing-rail-hit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.wf-writing-rail-hit:hover {
+  background: color-mix(in srgb, var(--text-primary, #fff) 4%, transparent);
+}
+
+.wf-writing-rail-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-muted, #94a3b8);
+}
+
+.wf-writing-rail-dot.is-on {
+  background: var(--wfr-accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--wfr-accent) 40%, transparent);
+  animation: wf-writing-pulse 1.8s ease-out infinite;
+}
+
+.wf-writing-rail-dot.is-ok {
+  background: var(--wfr-ok);
+}
+
+.wf-writing-rail-dot.is-err {
+  background: var(--wfr-err);
+  animation: none;
+}
+
+.wf-writing-rail-status {
+  flex-shrink: 0;
+  min-width: 2.6em;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  color: var(--text-primary, inherit);
+}
+
+.wf-writing-rail.is-success .wf-writing-rail-status { color: var(--wfr-ok); }
+.wf-writing-rail.is-error .wf-writing-rail-status { color: var(--wfr-err); }
+.wf-writing-rail.is-running .wf-writing-rail-status { color: var(--wfr-accent); }
+
+.wf-writing-rail-sep {
+  width: 1px;
+  height: 18px;
+  background: color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.14)) 90%, transparent);
+  flex-shrink: 0;
+}
+
+.wf-writing-rail-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wf-writing-rail-copy strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary, inherit);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wf-writing-rail-copy em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--text-secondary, #94a3b8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wf-writing-rail-progress {
+  position: relative;
+  width: min(110px, 16vw);
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-muted, #94a3b8) 18%, transparent);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.wf-writing-rail-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--wfr-accent), color-mix(in srgb, var(--wfr-accent) 70%, #fff));
+  transition: width 240ms ease;
+}
+
+.wf-writing-rail.is-success .wf-writing-rail-progress i { background: var(--wfr-ok); }
+.wf-writing-rail.is-error .wf-writing-rail-progress i { background: var(--wfr-err); }
+
+.wf-writing-rail-count {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary, inherit);
+}
+
+.wf-writing-rail-count em {
+  font-style: normal;
+  font-weight: 550;
+  color: var(--text-muted, #94a3b8);
+}
+
+.wf-writing-rail-steps {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  max-width: min(200px, 26vw);
+  overflow: hidden;
+  padding: 0 2px;
+}
+
+.wf-writing-rail-step {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-muted, #94a3b8) 28%, transparent);
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.wf-writing-rail-step:hover { transform: scale(1.3); }
+.wf-writing-rail-step.is-pending,
+.wf-writing-rail-step.is-idle { opacity: 0.5; }
+.wf-writing-rail-step.is-active {
+  background: var(--wfr-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wfr-accent) 22%, transparent);
+}
+.wf-writing-rail-step.is-done { background: var(--wfr-ok); }
+.wf-writing-rail-step.is-error { background: var(--wfr-err); }
+
+.wf-writing-rail-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.wf-writing-rail-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.14)) 90%, transparent);
+  background: color-mix(in srgb, var(--bg-elevated, #1a1d24) 70%, transparent);
+  color: var(--text-secondary, #94a3b8);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.wf-writing-rail-btn:hover {
+  color: var(--text-primary, inherit);
+  border-color: color-mix(in srgb, var(--wfr-accent) 35%, transparent);
+}
+
+.wf-writing-rail-btn.is-primary {
+  border-color: color-mix(in srgb, var(--wfr-accent) 36%, transparent);
+  background: color-mix(in srgb, var(--wfr-accent) 14%, transparent);
+  color: var(--accent-light, var(--wfr-accent));
+}
+
+.wf-writing-rail-btn.is-primary:hover {
+  background: color-mix(in srgb, var(--wfr-accent) 22%, transparent);
+}
+
+/* —— 浮层 —— */
+.wf-writing-run-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4200;
+  pointer-events: none;
+}
+
+.wf-writing-run-fab {
+  pointer-events: auto;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 184px;
+  max-width: min(300px, calc(100vw - 28px));
+  padding: 9px 15px 9px 9px;
+  border-radius: 999px;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, #c4b5fd 42%, rgba(255, 255, 255, 0.18));
+  /* 与「工作流」模式选中态同一套星云底色 */
+  color: #fff;
+  background:
+    radial-gradient(1.1px 1.1px at 12% 28%, rgba(255, 120, 220, 0.95), transparent 55%),
+    radial-gradient(1px 1px at 35% 72%, rgba(120, 200, 255, 0.9), transparent 55%),
+    radial-gradient(1.2px 1.2px at 62% 22%, rgba(255, 210, 90, 0.92), transparent 55%),
+    radial-gradient(1px 1px at 78% 68%, rgba(140, 255, 190, 0.88), transparent 55%),
+    radial-gradient(1.1px 1.1px at 88% 36%, rgba(180, 140, 255, 0.9), transparent 55%),
+    radial-gradient(0.9px 0.9px at 48% 48%, rgba(255, 160, 120, 0.85), transparent 55%),
+    linear-gradient(135deg, #1a1230 0%, #10243a 42%, #1b1736 100%);
+  background-size: 140% 140%, 120% 120%, 160% 160%, 130% 130%, 150% 150%, 110% 110%, 200% 200%;
+  animation: gen-write-mode-aurora 7s ease-in-out infinite;
+  box-shadow:
+    0 16px 44px color-mix(in srgb, var(--shadow, #000) 48%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #fff 22%, transparent),
+    0 0 14px color-mix(in srgb, #c4b5fd 40%, transparent);
+  backdrop-filter: blur(14px) saturate(1.08);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.wf-writing-run-fab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 99, 220, 0.35), transparent 42%),
+    radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.32), transparent 40%),
+    radial-gradient(circle at 55% 10%, rgba(250, 204, 21, 0.22), transparent 45%);
+  animation: gen-write-mode-glow 4.5s ease-in-out infinite alternate;
+}
+
+.wf-writing-run-fab:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  border-color: color-mix(in srgb, #c4b5fd 62%, transparent);
+  box-shadow:
+    0 18px 50px color-mix(in srgb, var(--shadow, #000) 52%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #fff 28%, transparent),
+    0 0 22px color-mix(in srgb, #c4b5fd 48%, transparent);
+}
+
+.wf-writing-run-fab.is-running {
+  border-color: color-mix(in srgb, #c4b5fd 72%, transparent);
+}
+
+.wf-writing-run-fab.is-running .wf-writing-run-fab-ring {
+  animation: wf-writing-fab-breathe 1.4s ease-in-out infinite;
+}
+
+.wf-writing-run-fab.is-running .wf-writing-run-fab-fill {
+  stroke: #e9d5ff;
+  animation: wf-writing-fab-dash 1.05s linear infinite;
+}
+
+.wf-writing-run-fab.is-error,
+.wf-writing-run-fab.is-done,
+.wf-writing-run-fab.is-idle {
+  animation: none;
+  filter: none;
+}
+
+.wf-writing-run-fab.is-error::before,
+.wf-writing-run-fab.is-done::before,
+.wf-writing-run-fab.is-idle::before {
+  display: none;
+}
+
+.wf-writing-run-fab.is-error {
+  border-color: color-mix(in srgb, var(--red, #f87171) 62%, transparent);
+  color: var(--text-primary, inherit);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--red, #f87171) 24%, transparent), transparent 50%),
+    color-mix(in srgb, var(--bg-elevated, #1a1d24) 94%, #000 6%);
+}
+
+.wf-writing-run-fab.is-done {
+  border-color: color-mix(in srgb, var(--green, #34c759) 58%, transparent);
+  color: var(--text-primary, inherit);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--green, #34c759) 22%, transparent), transparent 50%),
+    color-mix(in srgb, var(--bg-elevated, #1a1d24) 95%, #000 5%);
+}
+
+.wf-writing-run-fab.is-idle {
+  /* 空闲也保持与「工作流」选中态一致的星云底，只是稍弱一点 */
+  border-color: color-mix(in srgb, #c4b5fd 36%, rgba(255, 255, 255, 0.16));
+  color: #fff;
+  background:
+    radial-gradient(1.1px 1.1px at 12% 28%, rgba(255, 120, 220, 0.55), transparent 55%),
+    radial-gradient(1px 1px at 35% 72%, rgba(120, 200, 255, 0.5), transparent 55%),
+    radial-gradient(1.2px 1.2px at 62% 22%, rgba(255, 210, 90, 0.5), transparent 55%),
+    linear-gradient(135deg, #1a1230 0%, #10243a 42%, #1b1736 100%);
+  animation: none;
+}
+
+.wf-writing-run-fab.is-idle::before {
+  display: block;
+  opacity: 0.45;
+  animation: none;
+}
+
+.wf-writing-run-fab-ring {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg-surface, #0e1422) 72%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-primary, #fff) 8%, transparent) inset;
+}
+
+.wf-writing-run-fab-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-muted, #94a3b8) 28%, transparent);
+  stroke-width: 2.5;
+}
+
+.wf-writing-run-fab-fill {
+  fill: none;
+  stroke: #c4b5fd;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 18px 18px;
+  transition: stroke-dasharray 240ms ease;
+}
+
+.wf-writing-run-fab.is-error .wf-writing-run-fab-fill { stroke: var(--red, #f87171); }
+.wf-writing-run-fab.is-done .wf-writing-run-fab-fill { stroke: var(--green, #34c759); }
+.wf-writing-run-fab.is-idle .wf-writing-run-fab-fill { stroke: var(--text-muted, #94a3b8); }
+
+.wf-writing-run-fab-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.wf-writing-run-fab-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wf-writing-run-fab-meta strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 10px color-mix(in srgb, #fff 30%, transparent);
+}
+
+.wf-writing-run-fab-meta em {
+  font-style: normal;
+  font-size: 11px;
+  color: color-mix(in srgb, #fff 72%, #c4b5fd 28%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+/* —— 展开面板 —— */
+/* —— 展开面板 —— */
+.wf-writing-run-panel {
+  pointer-events: auto;
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  min-width: min(540px, calc(100vw - 32px));
+  min-height: min(380px, calc(100dvh - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--accent, #4f8cff) 42%, var(--border-mid, rgba(255, 255, 255, 0.14)));
+  background: color-mix(in srgb, var(--bg-surface, #0e1422) 97%, #000);
+  box-shadow:
+    0 22px 56px color-mix(in srgb, var(--shadow, #000) 42%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--accent, #4f8cff) 16%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary, #fff) 3%, transparent) inset;
+  overflow: hidden;
+  animation: wf-writing-panel-in 170ms ease-out;
+}
+
+.wf-writing-run-panel.is-dragging {
+  transition: none !important;
+  will-change: left, top;
+}
+
+.wf-writing-run-panel.is-fullscreen {
+  left: 12px !important;
+  top: 12px !important;
+  right: 12px;
+  bottom: 12px;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+  border-radius: 12px;
+  z-index: 1;
+}
+
+.wf-writing-run-layer:has(.wf-writing-run-panel.is-fullscreen) {
+  background: color-mix(in srgb, #000 42%, transparent);
+  pointer-events: auto;
+}
+
+.wf-writing-run-layer:has(.wf-writing-run-panel.is-fullscreen) .wf-writing-run-panel {
+  pointer-events: auto;
+}
+
+.wf-writing-run-dock .wf-dock--writing {
+  height: 100%;
+}
+
+.wf-writing-run-dock .wf-dock--writing .wf-dock-split-head {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 12px;
+  color: var(--text-secondary, var(--wf-text-secondary));
+}
+
+.wf-writing-run-dock .wf-dock--writing .wf-dock-pane-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary, var(--wf-text-secondary));
+  background: color-mix(in srgb, var(--bg-surface, #0e1422) 55%, transparent);
+}
+
+.wf-writing-run-dock .wf-dock--writing .wf-dock-pane-head em {
+  font-style: normal;
+  font-weight: 650;
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #4f8cff) 14%, transparent);
+  color: var(--accent-light, var(--accent, #4f8cff));
+}
+
+.wf-writing-run-dock .wf-dock--writing .wf-dock-split-body {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.15fr);
+}
+
+.wf-writing-run-dock .wf-dock--writing .wf-output-preview {
+  padding: 8px 10px;
+}
+
+.wf-writing-run-dock .wf-dock--writing .wf-dock-pane > .wf-dock-panel-empty {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.wf-writing-run-panel.is-minimized-hidden {
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  /* 保留尺寸与挂载，仅移出交互层，避免卸载重挂载导致连线闪灭 */
+  z-index: -1 !important;
+}
+
+/* 连线在节点之下，避免遮挡节点卡片 */
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edges {
+  z-index: 2 !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__nodes {
+  z-index: 5 !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__node {
+  z-index: 1;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge,
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edges,
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edges svg {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 非执行边关掉 RF dashdraw；执行中入边恢复创作台「开启动画」同款 */
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.animated:not(.is-run-active) path.react-flow__edge-path {
+  stroke-dasharray: none !important;
+  animation: none !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.is-run-active.animated path.react-flow__edge-path.wf-edge {
+  stroke-dasharray: 5 !important;
+  animation: dashdraw 0.5s linear infinite !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.is-run-active.animated path.react-flow__edge-interaction,
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.is-run-active.animated path.wf-edge-flow,
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.is-run-active.animated path.wf-edge-glow {
+  stroke-dasharray: none !important;
+  animation: none !important;
+}
+
+/*
+ * 实色连线：利用 has-custom-color + --wf-edge-custom 覆盖 studio 的 color-mix !important。
+ * WorkflowEditor 会为 writing/view 画布写入 strokeColor。
+ */
+.wf-writing-run-panel.wink-workflow-scope .wf-writing-run-body.wf-studio .wf-writing-run-canvas .react-flow__edge-path.wf-edge.has-custom-color,
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge.has-custom-color,
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-editor-root.is-writing-run .react-flow__edge-path.wf-edge.has-custom-color {
+  stroke: var(--wf-edge-custom, #a78bfa) !important;
+  stroke-width: 2.4px !important;
+  stroke-opacity: 0.95 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  fill: none !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge:not(.is-snippet-internal):not(.is-snippet-io):not(.has-custom-color),
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge:not(.has-custom-color),
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path:not(.has-custom-color),
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-editor-root.is-writing-run .react-flow__edge-path:not(.has-custom-color) {
+  stroke: #64748b !important;
+  stroke-width: 2.4px !important;
+  stroke-opacity: 0.95 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  fill: none !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge.is-done:not(.has-custom-color),
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.is-run-done .react-flow__edge-path:not(.has-custom-color),
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-editor-root.is-writing-run .react-flow__edge.is-run-done .react-flow__edge-path:not(.has-custom-color) {
+  stroke: #10b981 !important;
+  stroke-width: 2.5px !important;
+  stroke-opacity: 0.95 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge.is-pending.has-custom-color,
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.is-run-pending .react-flow__edge-path.wf-edge.has-custom-color {
+  stroke: var(--wf-edge-custom, #a78bfa) !important;
+  stroke-opacity: 0.72 !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge.is-pending:not(.has-custom-color),
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.is-run-pending .react-flow__edge-path:not(.has-custom-color),
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-editor-root.is-writing-run .react-flow__edge.is-run-pending .react-flow__edge-path:not(.has-custom-color) {
+  stroke: #94a3b8 !important;
+  stroke-width: 2px !important;
+  stroke-opacity: 0.65 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge.is-active.has-custom-color,
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.is-run-active .react-flow__edge-path.wf-edge.has-custom-color {
+  stroke: var(--wf-edge-custom, #a78bfa) !important;
+  stroke-width: 2.6px !important;
+  stroke-opacity: 1 !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge.is-active:not(.has-custom-color),
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.is-run-active .react-flow__edge-path:not(.has-custom-color),
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-editor-root.is-writing-run .react-flow__edge.is-run-active .react-flow__edge-path:not(.has-custom-color) {
+  stroke: #7c6df0 !important;
+  stroke-width: 2.8px !important;
+  stroke-opacity: 1 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 主动态效果 = RF dashdraw（创作台「开启动画」本体）；不再叠自定义流光层 */
+.wf-writing-run-panel .wf-writing-run-canvas .wf-edge-glow,
+.wf-writing-run-panel .wf-writing-run-canvas .wf-edge-flow {
+  display: none !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-card--rich.is-active {
+  position: relative;
+  overflow: visible !important;
+  border: 2px solid transparent !important;
+  border-radius: 11px !important;
+  /* 旋转高光贴合真实圆角边框，避免 SVG 拉伸后角点脱离 */
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #7c6df0 12%, var(--bg-surface, #fff)) 0%,
+      var(--bg-surface, #fff) 52%
+    ) padding-box,
+    conic-gradient(
+      from var(--wf-run-angle, 0deg),
+      #7c6df0 0deg,
+      #c4b5fd 48deg,
+      color-mix(in srgb, #7c6df0 18%, transparent) 95deg,
+      color-mix(in srgb, #7c6df0 10%, transparent) 190deg,
+      #a78bfa 290deg,
+      #7c6df0 360deg
+    ) border-box !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, #7c6df0 30%, transparent),
+    0 0 18px color-mix(in srgb, #7c6df0 16%, transparent),
+    0 8px 22px color-mix(in srgb, var(--shadow, #000) 14%, transparent) !important;
+  animation: wf-writing-run-angle 1.35s linear infinite;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__node:has(.workflow-node-card--rich.is-active) {
+  z-index: 8 !important;
+}
+
+/* 轻量外圈光晕（不旋转实体框，避免角点分离） */
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-run-ring {
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, #7c6df0 22%, transparent),
+    0 0 14px color-mix(in srgb, #7c6df0 18%, transparent);
+  opacity: 0.9;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-editor-root.is-node-dragging .workflow-node-card--rich.is-active {
+  animation: none !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__node.draggable {
+  cursor: grab;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__node.draggable.dragging,
+.wf-writing-run-panel .wf-writing-run-canvas .react-flow__node.draggable:active {
+  cursor: grabbing;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-card--rich.is-active > *:not(.workflow-node-run-ring):not(.react-flow__handle) {
+  position: relative;
+  z-index: 1;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-card--rich.is-active > .react-flow__handle {
+  position: absolute;
+  z-index: 2;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-card--rich.is-done {
+  border-color: color-mix(in srgb, #10b981 55%, var(--border-mid, #cbd5e1)) !important;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #10b981 9%, transparent), transparent 54%),
+    var(--wf-surface, inherit) !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-card--rich.is-pending {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-card--rich.is-error {
+  border-color: color-mix(in srgb, #ef4444 72%, var(--border-mid, #cbd5e1)) !important;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, #ef4444 35%, transparent),
+    0 8px 22px color-mix(in srgb, var(--shadow, #000) 14%, transparent) !important;
+}
+
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-status-badge.is-active,
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-status-badge.is-done,
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-status-badge.is-error,
+.wf-writing-run-panel .wf-writing-run-canvas .workflow-node-status-badge.is-pending {
+  visibility: visible !important;
+  border: 1px solid currentColor;
+}
+
+@property --wf-run-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes wf-writing-run-angle {
+  to { --wf-run-angle: 360deg; }
+}
+
+.wf-writing-run-canvas .react-flow__background pattern circle {
+  fill: color-mix(in srgb, var(--text-muted, #94a3b8) 58%, transparent) !important;
+}
+
+.wf-writing-run-canvas .workflow-node-card,
+.wf-writing-run-canvas .workflow-node-card--rich {
+  border-color: color-mix(in srgb, var(--border-mid, #cbd5e1) 78%, var(--wf-node-accent, var(--accent, #4f8cff))) !important;
+  background: color-mix(in srgb, var(--bg-surface, #fff) 94%, var(--wf-node-accent, var(--accent, #4f8cff)) 6%) !important;
+  box-shadow:
+    0 8px 22px color-mix(in srgb, var(--shadow, #000) 14%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--wf-node-accent, var(--accent, #4f8cff)) 12%, transparent) !important;
+}
+
+.wf-writing-run-canvas .workflow-node-card--rich {
+  border-top-width: 3px !important;
+  border-top-color: var(--wf-node-accent, var(--accent, #4f8cff)) !important;
+}
+
+.wf-writing-run-canvas .workflow-node-title {
+  color: var(--text-primary) !important;
+  font-weight: 750 !important;
+}
+
+.wf-writing-run-canvas .workflow-node-icon-box {
+  background: color-mix(in srgb, var(--wf-node-accent, var(--accent, #4f8cff)) 18%, var(--bg-surface, #fff)) !important;
+  border-color: color-mix(in srgb, var(--wf-node-accent, var(--accent, #4f8cff)) 28%, transparent) !important;
+}
+
+.wf-output-preview-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 8px;
+}
+
+.wf-output-preview-group {
+  border: 1px solid color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.12)) 88%, transparent);
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg-elevated, #1a1d24) 55%, transparent);
+}
+
+.wf-output-preview-group > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.1)) 90%, transparent);
+  font-size: 11.5px;
+}
+
+.wf-output-preview-group > header strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.wf-output-preview-group > header span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.wf-output-preview-group-msg,
+.wf-output-preview-group-error {
+  margin: 0;
+  padding: 6px 10px 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.wf-output-preview-group-error {
+  color: var(--red, #f87171);
+}
+
+.wf-output-preview-text {
+  margin: 0;
+  padding: 8px 10px 10px;
+  white-space: pre-wrap !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.wf-output-preview-notes {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.wf-output-preview-notes li {
+  display: flex;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.wf-output-preview-notes strong {
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.wf-writing-run-panel.is-running {
+  border-color: color-mix(in srgb, var(--accent, #4f8cff) 34%, var(--border-mid, rgba(255, 255, 255, 0.12)));
+}
+
+.wf-writing-run-panel.is-error {
+  border-color: color-mix(in srgb, var(--red, #f87171) 40%, transparent);
+}
+
+.wf-writing-run-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.1)) 90%, transparent);
+  background: color-mix(in srgb, var(--bg-elevated, #1a1d24) 55%, transparent);
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.wf-writing-run-header:active { cursor: grabbing; }
+
+.wf-writing-run-header-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wf-writing-run-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted, #94a3b8);
+  flex-shrink: 0;
+}
+
+.wf-writing-run-status.is-on {
+  background: var(--accent, #4f8cff);
+  animation: wf-writing-pulse 1.8s ease-out infinite;
+}
+
+.wf-writing-run-status.is-err {
+  background: var(--red, #f87171);
+  animation: none;
+}
+
+.wf-writing-run-titles { min-width: 0; }
+
+.wf-writing-run-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wf-writing-run-titles strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary, inherit);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(32vw, 300px);
+}
+
+.wf-writing-run-badge {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--accent-light, var(--accent, #4f8cff));
+  background: color-mix(in srgb, var(--accent, #4f8cff) 14%, transparent);
+}
+
+.wf-writing-run-chapter {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--text-secondary, #94a3b8);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary, #fff) 5%, transparent);
+}
+
+.wf-writing-run-panel.is-error .wf-writing-run-badge {
+  color: var(--red, #f87171);
+  background: color-mix(in srgb, var(--red, #f87171) 14%, transparent);
+}
+
+.wf-writing-run-panel:not(.is-running):not(.is-error) .wf-writing-run-badge {
+  color: var(--green, #34c759);
+  background: color-mix(in srgb, var(--green, #34c759) 14%, transparent);
+}
+
+.wf-writing-run-titles p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--text-secondary, #94a3b8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(42vw, 440px);
+}
+
+.wf-writing-run-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.wf-writing-run-meter {
+  position: relative;
+  width: 72px;
+  height: 22px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-muted, #94a3b8) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.1)) 90%, transparent);
+}
+
+.wf-writing-run-meter span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--accent, #4f8cff) 35%, transparent);
+  transition: width 220ms ease;
+}
+
+.wf-writing-run-meter em {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary, inherit);
+}
+
+.wf-writing-run-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 4px;
+  margin-right: 2px;
+  border-right: 1px solid color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.1)) 90%, transparent);
+}
+
+.wf-writing-run-chip {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wf-writing-run-chip:hover {
+  color: var(--text-primary, inherit);
+  background: color-mix(in srgb, var(--text-primary, #fff) 6%, transparent);
+}
+
+.wf-writing-run-icon-btn {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #94a3b8);
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 650;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.wf-writing-run-icon-btn:hover,
+.wf-writing-run-icon-btn.is-active {
+  color: var(--text-primary, inherit);
+  background: color-mix(in srgb, var(--text-primary, #fff) 7%, transparent);
+}
+
+.wf-writing-run-icon-btn.is-active {
+  border-color: color-mix(in srgb, var(--accent, #4f8cff) 30%, transparent);
+  color: var(--accent-light, var(--accent, #4f8cff));
+}
+
+.wf-writing-run-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated, #12161f);
+}
+
+.wf-writing-run-canvas {
+  flex: 1 1 auto;
+  min-height: 120px;
+  position: relative;
+}
+
+.wf-writing-run-canvas > .wink-workflow-scope {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+}
+
+.wf-writing-run-canvas .workflow-editor-root,
+.wf-writing-run-canvas .workflow-editor-root.is-studio {
+  flex: 1 1 auto;
+  height: 100% !important;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.wf-writing-run-canvas .workflow-editor-root.is-preview-only .workflow-canvas-wrap {
+  height: 100% !important;
+  min-height: 0;
+}
+
+.wf-writing-run-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+  pointer-events: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--text-secondary, #94a3b8);
+  background: color-mix(in srgb, var(--bg-surface, #0e1422) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.12)) 88%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 0.85;
+}
+
+.wf-writing-run-split {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 8px;
+  height: 8px;
+  margin: -4px 0;
+  cursor: row-resize;
+  pointer-events: auto;
+}
+
+.wf-writing-run-dock {
+  flex: 0 0 auto;
+  min-height: 120px;
+  max-height: 320px;
+  border-top: 1px solid color-mix(in srgb, var(--border-mid, rgba(255, 255, 255, 0.1)) 90%, transparent);
+  overflow: hidden;
+}
+
+.wf-writing-run-panel.dock-collapsed .wf-writing-run-dock,
+.wf-writing-run-panel.dock-collapsed .wf-writing-run-split {
+  display: none;
+}
+
+.wf-writing-run-dock .wf-dock,
+.wf-writing-run-dock .wf-dock--split {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.wf-writing-run-empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted, #94a3b8);
+  font-size: 13px;
+}
+
+.wf-writing-run-resize {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  padding: 0;
+  cursor: nwse-resize;
+  background:
+    linear-gradient(135deg, transparent 48%, color-mix(in srgb, var(--text-muted, #94a3b8) 50%, transparent) 48%, color-mix(in srgb, var(--text-muted, #94a3b8) 50%, transparent) 56%, transparent 56%),
+    linear-gradient(135deg, transparent 68%, color-mix(in srgb, var(--text-muted, #94a3b8) 35%, transparent) 68%, color-mix(in srgb, var(--text-muted, #94a3b8) 35%, transparent) 76%, transparent 76%);
+  opacity: 0.55;
+}
+
+.wf-writing-run-resize:hover { opacity: 1; }
+
+@keyframes wf-writing-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent, #4f8cff) 40%, transparent); }
+  70% { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes wf-writing-fab-breathe {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+  50% { transform: scale(1.045); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent, #4f8cff) 34%, transparent)); }
+}
+
+@keyframes wf-writing-fab-dash {
+  to { stroke-dashoffset: -94; }
+}
+
+@keyframes wf-writing-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 860px) {
+  .wf-writing-rail-steps,
+  .wf-writing-rail-progress,
+  .wf-writing-run-btn-group,
+  .wf-writing-run-hint {
+    display: none;
+  }
+
+  .wf-writing-run-panel {
+    min-width: 0;
+    min-height: 0;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .wf-writing-run-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .wf-writing-run-header-main {
+    flex: 1 1 220px;
+  }
+
+  .wf-writing-run-header-actions {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .wf-writing-run-titles strong,
+  .wf-writing-run-titles p {
+    max-width: calc(100vw - 96px);
+  }
+
+  .wf-writing-run-fab {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-height: 480px) {
+  .wf-writing-run-titles p,
+  .wf-writing-run-meter {
+    display: none;
+  }
+
+  .wf-writing-run-canvas {
+    min-height: 72px;
+  }
+
+  .wf-writing-run-dock {
+    min-height: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-writing-rail-dot.is-on,
+  .wf-writing-run-status.is-on,
+  .wf-writing-run-fab.is-running .wf-writing-run-fab-ring,
+  .wf-writing-run-fab.is-running .wf-writing-run-fab-fill {
+    animation: none;
+  }
+
+  .wf-writing-run-panel {
+    animation: none;
+  }
+}
+
+/* 模板结构预览：覆盖运行面板灰色实线，恢复创作台强调色 + dash 动画 */
+.wf-structure-preview-panel.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge:not(.is-snippet-internal):not(.is-snippet-io):not(.has-custom-color),
+.wf-structure-preview-panel.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path.wf-edge:not(.has-custom-color),
+.wf-structure-preview-panel.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge-path:not(.has-custom-color),
+.wf-structure-preview-panel.wf-writing-run-panel .wf-writing-run-canvas .workflow-editor-root .react-flow__edge-path:not(.has-custom-color) {
+  stroke: var(--wf-edge, #a78bfa) !important;
+  stroke-width: 2.2px !important;
+  stroke-opacity: 0.92 !important;
+}
+
+.wf-structure-preview-panel.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.animated:not(.is-run-active) path.react-flow__edge-path {
+  stroke-dasharray: 5 !important;
+  animation: dashdraw 0.55s linear infinite !important;
+}
+
+.wf-structure-preview-panel.wf-writing-run-panel .wf-writing-run-canvas .wf-edge-glow,
+.wf-structure-preview-panel.wf-writing-run-panel .wf-writing-run-canvas .wf-edge-flow {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-structure-preview-panel.wf-writing-run-panel .wf-writing-run-canvas .react-flow__edge.animated:not(.is-run-active) path.react-flow__edge-path {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+}

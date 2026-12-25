@@ -1,0 +1,155 @@
+.wf-canvas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--wf-border);
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+.wf-canvas-toolbar-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.wf-canvas-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wf-canvas-title {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: inherit;
+  min-width: 80px;
+  max-width: min(360px, 50vw);
+  padding: 2px 0;
+}
+
+.wf-canvas-title:focus {
+  outline: none;
+  box-shadow: 0 1px 0 0 var(--wf-accent);
+}
+
+.wf-canvas-title:read-only {
+  cursor: default;
+}
+
+.wf-canvas-desc {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--wf-text-muted);
+  line-height: 1.4;
+  max-width: 480px;
+}
+
+.wf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.wf-status-pill.is-draft {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.wf-status-pill.is-saved {
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.22);
+}
+
+.wf-status-pill.is-readonly {
+  background: rgba(148, 163, 184, 0.1);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.wf-canvas-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.wf-toast-inline {
+  font-size: 12px;
+  color: var(--wf-accent-light);
+  max-width: 160px;
+  text-align: right;
+}
+
+.wf-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+}
+
+.wf-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.wf-toolbar-btn:hover:not(:disabled) {
+  background: var(--wf-surface-hover);
+}
+
+.wf-toolbar-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wf-toolbar-btn--primary {
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+}
+
+.wf-toolbar-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6d28d9, #4f46e5);
+}
+
+.wf-toolbar-btn--danger:hover:not(:disabled) {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.wf-toolbar-btn--run {
+  color: #a78bfa;
+}
+
+.wf-toolbar-btn-label {
+  white-space: nowrap;
+}
+
+/* —— 工作台 —— */

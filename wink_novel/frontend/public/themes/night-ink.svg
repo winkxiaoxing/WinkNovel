@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="nSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1220"/>
+      <stop offset="50%" stop-color="#0e1828"/>
+      <stop offset="100%" stop-color="#121c30"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#nSky)"/>
+  <circle cx="320" cy="140" r="2" fill="#fff" opacity="0.6"/>
+  <circle cx="480" cy="200" r="1.5" fill="#fff" opacity="0.4"/>
+  <circle cx="1200" cy="100" r="2" fill="#fff" opacity="0.5"/>
+  <circle cx="1560" cy="180" r="1.2" fill="#fff" opacity="0.35"/>
+  <circle cx="1680" cy="120" r="55" fill="#d4c8a0" opacity="0.15"/>
+  <path d="M0 600 Q480 480 960 540 T1920 500 L1920 1080 L0 1080 Z" fill="#1a2838" opacity="0.5"/>
+  <path d="M0 700 Q360 580 720 640 T1440 600 L1920 660 L1920 1080 L0 1080 Z" fill="#121e2c" opacity="0.6"/>
+  <path d="M0 800 Q400 680 800 740 T1600 700 L1920 780 L1920 1080 L0 1080 Z" fill="#0a1018" opacity="0.7"/>
+  <ellipse cx="960" cy="950" rx="700" ry="150" fill="#060a10" opacity="0.5"/>
+</svg>

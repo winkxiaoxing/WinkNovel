@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f2e8"/>
+      <stop offset="55%" stop-color="#efe6d4"/>
+      <stop offset="100%" stop-color="#e8dcc8"/>
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="960" cy="920" rx="1100" ry="280" fill="#d4c4a8" opacity="0.35"/>
+  <path d="M0 720 Q320 580 640 650 T1280 600 T1920 680 L1920 1080 L0 1080 Z" fill="#8a7d6a" opacity="0.18"/>
+  <path d="M0 780 Q400 640 800 710 T1600 660 L1920 740 L1920 1080 L0 1080 Z" fill="#6b5f4f" opacity="0.22"/>
+  <path d="M0 840 Q280 720 560 790 T1120 750 T1920 820 L1920 1080 L0 1080 Z" fill="#4a4035" opacity="0.28"/>
+  <path d="M200 900 Q350 760 520 820 T880 780 T1200 820 L1400 1080 L80 1080 Z" fill="#2c2620" opacity="0.35"/>
+  <circle cx="1680" cy="180" r="48" fill="#c9a227" opacity="0.12"/>
+  <g opacity="0.08" filter="url(#blur)">
+    <path d="M120 200 Q200 180 280 200" stroke="#3d3528" stroke-width="1.5" fill="none"/>
+    <path d="M1600 320 Q1680 300 1760 320" stroke="#3d3528" stroke-width="1.2" fill="none"/>
+  </g>
+</svg>

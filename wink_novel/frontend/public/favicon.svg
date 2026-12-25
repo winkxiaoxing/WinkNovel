@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="WinkNovel">
+  <rect width="32" height="32" rx="7" fill="#122042"/>
+  <path fill="#4f8cff" d="M8 7.5c0-.83.67-1.5 1.5-1.5h5.2c.55 0 1.08.22 1.47.61l1.33 1.33c.39.39.92.61 1.47.61H22.5c.83 0 1.5.67 1.5 1.5V24c0 .83-.67 1.5-1.5 1.5h-13A1.5 1.5 0 0 1 7 24V7.5z"/>
+  <path fill="#8fb6ff" d="M11 12h10v1.6H11V12zm0 3.4h7.5V17H11v-1.6z"/>
+  <circle cx="24.5" cy="8.5" r="2.2" fill="#c9a227"/>
+</svg>

@@ -1,0 +1,98 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "label": "全部题材"
+    },
+    {
+      "id": "general",
+      "label": "通用"
+    },
+    {
+      "id": "xuanhuan",
+      "label": "玄幻"
+    },
+    {
+      "id": "urban",
+      "label": "都市"
+    },
+    {
+      "id": "suspense",
+      "label": "悬疑"
+    }
+  ],
+  "templates": [
+    {
+      "id": "preset_standard",
+      "category": "general",
+      "tags": [
+        "推荐",
+        "日常",
+        "检测"
+      ],
+      "featured": true,
+      "scenario": "优质正文 → 通用检测 → 修订成稿，适合大多数章节",
+      "icon": "📝"
+    },
+    {
+      "id": "preset_human_final",
+      "category": "general",
+      "tags": [
+        "去AI",
+        "人味",
+        "短手术单"
+      ],
+      "featured": true,
+      "scenario": "自然初稿→机械表达检测/作者风格校准→分责定点修复→异常复现扫描与修复→回归验收→终稿",
+      "icon": "🫧"
+    },
+    {
+      "id": "preset_deai_rate",
+      "category": "general",
+      "tags": [
+        "降AI率",
+        "去AI",
+        "短手术单"
+      ],
+      "featured": true,
+      "scenario": "自然初稿→结构规律扫描与修复→语言规律扫描与修复→人物声音扫描与修复→残留回归验收→终稿",
+      "icon": "🛡️"
+    },
+    {
+      "id": "preset_style_transfer",
+      "category": "general",
+      "tags": [
+        "风格迁移",
+        "原创写作",
+        "样本分析"
+      ],
+      "featured": true,
+      "scenario": "输入风格样本→提取可迁移画像→适配本章→原创正文→泄漏检查与修复→风格检查与校准→交付",
+      "icon": "🎨"
+    },
+    {
+      "id": "preset_screenplay_adaptation",
+      "category": "general",
+      "tags": ["影视改编", "剧本", "可拍摄性"],
+      "featured": true,
+      "scenario": "系统上下文→生成本章正文→场次拆解→影视剧本→可拍摄性检查与修复→对白潜台词检查与修复→交付",
+      "icon": "🎬"
+    },
+    {
+      "id": "preset_audio_drama_adaptation",
+      "category": "general",
+      "tags": ["有声剧", "声音改编", "表演"],
+      "featured": true,
+      "scenario": "系统上下文→生成本章正文→听觉方案→有声剧脚本→理解检查与修复→表演检查与修复→交付",
+      "icon": "🎙️"
+    },
+    {
+      "id": "preset_ensemble_conflict",
+      "category": "general",
+      "tags": ["群像", "多角色", "冲突"],
+      "featured": true,
+      "scenario": "动机与知情差→反应链→群像正文→工具人检查与修复→冲突因果检查与修复→交付",
+      "icon": "👥"
+    }
+  ]
+}

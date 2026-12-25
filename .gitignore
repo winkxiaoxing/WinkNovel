@@ -1,0 +1,28 @@
+# Local workspace, prompts and backups
+/wink_novel/work_space/
+/wink_novel/data/
+/wink_novel/user_prompt/
+/wink_novel/prompt_projects/
+*.wnbackup
+*.winkpet.json
+
+# Runtime configuration and credentials
+/wink_novel/config/*
+!/wink_novel/config/generation_config.defaults.json
+!/wink_novel/config/workflow_assets/
+!/wink_novel/config/workflow_templates/
+.env
+.env.*
+*.lastgood
+*.log
+*.jsonl
+
+# Build and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+node_modules/
+dist/
+build/
+.DS_Store

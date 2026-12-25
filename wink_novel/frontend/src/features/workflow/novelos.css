@@ -1,0 +1,3528 @@
+/* NovelOS — Cyber Creative Studio 视觉体系（消费 novelos-tokens.css） */
+
+/* —— 环境层 —— */
+.novelos-ambience {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: var(--novelos-ambience-opacity, 1);
+  transition: opacity 0.35s ease;
+}
+
+.novelos-ambience__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 22%), transparent), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 12%), transparent), transparent 50%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, color-mix(in srgb, var(--novelos-mid) 90%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--novelos-deep) 0%, var(--novelos-mid) 45%, var(--novelos-deep) 100%);
+}
+
+html[data-theme-mode="light"] .novelos-ambience__gradient {
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 85% 25%, color-mix(in srgb, var(--accent-light) 10%, transparent), transparent 50%),
+    linear-gradient(180deg, var(--bg-base) 0%, color-mix(in srgb, var(--bg-surface) 95%, var(--accent) 5%) 100%);
+}
+
+html[data-theme-category="guofeng"] .novelos-ambience__gradient {
+  background:
+    radial-gradient(ellipse 75% 55% at 12% 18%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 58%),
+    radial-gradient(ellipse 65% 48% at 88% 22%, color-mix(in srgb, var(--accent-light) 10%, transparent), transparent 52%),
+    linear-gradient(180deg, var(--bg-base) 0%, color-mix(in srgb, var(--bg-surface) 96%, var(--accent) 4%) 100%);
+}
+
+.novelos-ambience__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: novelos-orb-breathe 8s ease-in-out infinite;
+}
+
+.novelos-ambience__orb--1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -80px;
+  background: radial-gradient(circle, var(--theme-orb-1, var(--novelos-glow-primary)), transparent 70%);
+}
+
+.novelos-ambience__orb--2 {
+  width: 360px;
+  height: 360px;
+  top: 30%;
+  right: -100px;
+  background: radial-gradient(circle, var(--theme-orb-2, var(--novelos-glow-secondary)), transparent 70%);
+  animation-delay: -3s;
+}
+
+.novelos-ambience__orb--3 {
+  width: 280px;
+  height: 280px;
+  bottom: -60px;
+  left: 35%;
+  background: radial-gradient(circle, var(--theme-orb-3, color-mix(in srgb, var(--accent) 25%, transparent)), transparent 70%);
+  animation-delay: -5s;
+}
+
+@keyframes novelos-orb-breathe {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.45; }
+  50% { transform: scale(1.08) translate(8px, -6px); opacity: 0.65; }
+}
+
+.novelos-ambience__grid {
+  position: absolute;
+  inset: 0;
+  opacity: calc(0.35 * var(--novelos-neon-intensity, 1));
+  background-image:
+    linear-gradient(var(--novelos-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--novelos-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black, transparent);
+}
+
+.novelos-ambience__stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--novelos-star-opacity, 0.85);
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, color-mix(in srgb, var(--text-primary) 50%, transparent), transparent),
+    radial-gradient(1px 1px at 30% 65%, color-mix(in srgb, var(--text-primary) 35%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 55% 15%, color-mix(in srgb, var(--accent-light) 60%, transparent), transparent),
+    radial-gradient(1px 1px at 72% 42%, color-mix(in srgb, var(--text-primary) 40%, transparent), transparent),
+    radial-gradient(1px 1px at 88% 78%, color-mix(in srgb, var(--novelos-cyan) 45%, transparent), transparent),
+    radial-gradient(1px 1px at 45% 88%, color-mix(in srgb, var(--text-primary) 30%, transparent), transparent);
+  animation: novelos-stars-twinkle 6s ease-in-out infinite alternate;
+}
+
+html[data-theme-mode="light"] .novelos-ambience__stars {
+  display: none;
+}
+
+@keyframes novelos-stars-twinkle {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-layout {
+  position: relative;
+  z-index: 1;
+}
+
+/* —— 玻璃导航 —— */
+.wf-studio[data-novelos="1"] .wf-studio-nav {
+  background: var(--novelos-glass-nav);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border-right: 1px solid var(--wf-glass-border);
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--text-primary) 4%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-brand-icon {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--novelos-accent-neon) 45%, transparent), color-mix(in srgb, var(--novelos-cyan) 25%, transparent));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border) 55%);
+  box-shadow: 0 0 calc(24px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-brand-title {
+  background: linear-gradient(90deg, var(--novelos-title-from), var(--novelos-title-mid));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-item.is-active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 22%), transparent), color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 8%), transparent));
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border) 65%);
+  box-shadow: 0 0 calc(20px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-icon-wrap {
+  background: color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 12%), transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 20%), var(--border) 80%);
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-create-btn {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 20%), transparent), color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 8%), transparent));
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border) 65%);
+  box-shadow: 0 0 calc(20px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-main {
+  background: transparent;
+}
+
+/* —— Novel Core —— */
+.novelos-core {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--wf-glass-border);
+  background: var(--novelos-glass-bg);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.novelos-core.is-live {
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 35%), var(--border) 65%);
+  box-shadow:
+    0 0 calc(24px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary),
+    inset 0 0 calc(20px * var(--novelos-neon-intensity, 1)) color-mix(in srgb, var(--novelos-cyan) 6%, transparent);
+}
+
+.novelos-core__sphere-wrap {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.novelos-core__sphere {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, color-mix(in srgb, var(--text-primary) 90%, transparent), transparent 42%),
+    radial-gradient(circle at 70% 75%, color-mix(in srgb, var(--novelos-cyan) 50%, transparent), transparent 45%),
+    linear-gradient(145deg, var(--novelos-flow-a), var(--novelos-flow-b));
+  box-shadow: 0 0 calc(16px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+  animation: novelos-core-spin 12s linear infinite;
+}
+
+.novelos-core.is-live .novelos-core__sphere {
+  animation: novelos-core-spin 3s linear infinite, novelos-core-pulse 1.2s ease-in-out infinite;
+}
+
+.novelos-core__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 140, 255, 0.35);
+  animation: novelos-core-ring 4s ease-in-out infinite;
+}
+
+.novelos-core__ring--2 {
+  inset: -3px;
+  border-color: rgba(0, 210, 255, 0.2);
+  animation-delay: -2s;
+}
+
+@keyframes novelos-core-spin {
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes novelos-core-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 calc(16px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary); }
+  50% { transform: scale(1.06); box-shadow: 0 0 calc(28px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-secondary); }
+}
+
+@keyframes novelos-core-ring {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.12); opacity: 0.2; }
+}
+
+.novelos-core__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.novelos-core__title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--wf-accent-light);
+}
+
+.novelos-core__status {
+  font-size: 11px;
+  color: var(--wf-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.novelos-core.is-live .novelos-core__status {
+  color: var(--novelos-cyan);
+}
+
+.novelos-core__status--idle {
+  opacity: 0.75;
+}
+
+.novelos-core__models {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.novelos-core__models em {
+  font-style: normal;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--wf-text-muted);
+  border: 1px solid transparent;
+}
+
+.novelos-core__models em.is-active {
+  color: var(--novelos-cyan);
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 35%), transparent);
+  background: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 10%), transparent);
+  box-shadow: 0 0 calc(8px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-secondary);
+}
+
+.novelos-core__progress {
+  font-size: 9px;
+  color: var(--wf-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— 神经网络节点 —— */
+.wf-studio[data-novelos="1"] .workflow-node-card {
+  background: var(--novelos-card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 22%), var(--border) 78%);
+  border-top: 2px solid var(--wf-node-accent, var(--wf-accent));
+  box-shadow:
+    0 4px 20px color-mix(in srgb, var(--shadow) 35%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 3%, transparent) inset,
+    0 0 calc(24px * var(--novelos-neon-intensity, 1)) color-mix(in srgb, var(--wf-node-accent, var(--wf-accent)) 18%, transparent);
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.wf-studio[data-novelos="1"] .workflow-node-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.4),
+    0 0 32px color-mix(in srgb, var(--wf-node-accent, var(--wf-accent)) 28%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .workflow-node-card.is-selected {
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 45%), var(--border) 55%);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 20%), transparent),
+    0 0 calc(40px * var(--novelos-neon-intensity, 1)) color-mix(in srgb, var(--wf-node-accent) 35%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .workflow-node-card.is-active {
+  animation: novelos-node-pulse 1.4s ease-in-out infinite;
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 55%), var(--border) 45%);
+}
+
+.wf-studio[data-novelos="1"] .workflow-node-card.is-active::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 35%), transparent);
+  animation: novelos-node-ring 1.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.wf-studio[data-novelos="1"] .workflow-node-card.is-done {
+  border-color: rgba(52, 211, 153, 0.45);
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.15);
+}
+
+.wf-studio[data-novelos="1"] .workflow-node-card {
+  position: relative;
+}
+
+@keyframes novelos-node-pulse {
+  0%, 100% { box-shadow: 0 0 calc(24px * var(--novelos-neon-intensity, 1)) color-mix(in srgb, var(--novelos-cyan) 25%, transparent); }
+  50% { box-shadow: 0 0 calc(40px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary); }
+}
+
+@keyframes novelos-node-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.08); opacity: 0; }
+}
+
+.wf-studio[data-novelos="1"] .workflow-node-icon-box {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--wf-node-accent) 35%, transparent),
+    color-mix(in srgb, var(--wf-node-accent) 8%, rgba(14, 18, 36, 0.9))
+  );
+  box-shadow: 0 0 12px color-mix(in srgb, var(--wf-node-accent) 30%, transparent);
+}
+
+/* —— 数据流连线 —— */
+.wf-studio[data-novelos="1"] .wf-edge-glow {
+  stroke: color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 25%), transparent);
+  stroke-width: 6;
+  filter: blur(3px);
+}
+
+.wf-studio[data-novelos="1"] .wf-edge-glow.is-active {
+  stroke: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 35%), transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-edge.is-active {
+  filter: drop-shadow(0 0 calc(6px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-secondary));
+}
+
+.wf-studio[data-novelos="1"] .wf-edge-flow {
+  stroke: url(#novelos-flow-gradient);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 calc(4px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-secondary));
+}
+
+.wf-studio[data-novelos="1"] .wf-edge-flow.is-running {
+  animation: wf-edge-flow 0.6s linear infinite;
+}
+
+.wf-workbench.is-running .wf-studio .workflow-canvas-wrap .react-flow {
+  animation: novelos-canvas-breathe 3s ease-in-out infinite;
+}
+
+@keyframes novelos-canvas-breathe {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.03); }
+}
+
+/* —— 节点库能力芯片 —— */
+.wf-studio[data-novelos="1"] .wf-palette-tile {
+  background: var(--novelos-card-bg);
+  border-color: color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 15%), var(--border) 85%);
+}
+
+.wf-studio[data-novelos="1"] .wf-palette-tile:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: color-mix(in srgb, var(--layer-color) 55%, transparent);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 24px color-mix(in srgb, var(--layer-color) 25%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-palette-tile-icon {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--layer-color) 45%, var(--novelos-mid)),
+    color-mix(in srgb, var(--layer-color) 15%, var(--novelos-card-bg))
+  );
+  box-shadow: 0 0 calc(14px * var(--novelos-neon-intensity, 1)) color-mix(in srgb, var(--layer-color) 35%, transparent);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.wf-studio[data-novelos="1"] .wf-palette-tile:hover .wf-palette-tile-icon {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--layer-color) 50%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-node-layer-dot {
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* —— 玻璃面板 —— */
+.wf-studio[data-novelos="1"] .wf-workbench-library,
+.wf-studio[data-novelos="1"] .wf-inspector,
+.wf-studio[data-novelos="1"] .wf-dock,
+.wf-studio[data-novelos="1"] .wf-canvas-chrome,
+.wf-studio[data-novelos="1"] .wf-canvas-toolbar {
+  background: var(--novelos-glass-bg);
+  backdrop-filter: blur(18px) saturate(1.3);
+  border-color: var(--wf-glass-border);
+}
+
+.wf-studio[data-novelos="1"] .wf-workbench-canvas-wrap {
+  border-color: color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 20%), var(--border) 80%);
+  box-shadow: inset 0 0 calc(60px * var(--novelos-neon-intensity, 1)) color-mix(in srgb, var(--novelos-accent-neon) 6%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wink-workflow-scope--studio .workflow-canvas-wrap .react-flow {
+  background-color: var(--novelos-canvas-bg) !important;
+  background-image:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 6%), transparent), transparent 55%),
+    radial-gradient(circle, var(--wf-canvas-dot) 1px, transparent 1px) !important;
+}
+
+.wf-studio[data-novelos="1"] .wf-view-eyebrow {
+  color: var(--novelos-cyan);
+  text-shadow: 0 0 calc(12px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-secondary);
+}
+
+.wf-studio[data-novelos="1"] .wf-view-head h2 {
+  background: linear-gradient(90deg, var(--novelos-title-from) 0%, var(--novelos-title-mid) 60%, var(--novelos-title-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wf-studio[data-novelos="1"] .wf-view {
+  background: transparent;
+}
+
+/* —— 我的工作流 · 驾驶舱卡片 —— */
+.novelos-wf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  min-height: 280px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 18%), var(--border) 82%);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 12%), transparent) 0%, transparent 42%),
+    var(--novelos-card-bg);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--wf-card-shadow);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.novelos-wf-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 35%), var(--border) 65%);
+  box-shadow:
+    0 16px 48px color-mix(in srgb, var(--shadow) 45%, transparent),
+    0 0 calc(40px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+}
+
+.novelos-wf-card__glow {
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--novelos-glow-primary), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.novelos-wf-card:hover .novelos-wf-card__glow {
+  opacity: 1;
+}
+
+.novelos-wf-card__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  z-index: 1;
+}
+
+.novelos-wf-card__main {
+  min-width: 0;
+}
+
+.novelos-wf-card__title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.novelos-wf-card__desc {
+  display: block;
+  font-size: 12px;
+  color: var(--wf-text-muted);
+  line-height: 1.45;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.novelos-wf-card__orb {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  align-self: start;
+}
+
+.novelos-wf-card__orb-core {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--novelos-flow-a), var(--novelos-flow-b));
+  box-shadow: 0 0 calc(20px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+  animation: novelos-core-spin 8s linear infinite;
+}
+
+.novelos-wf-card:hover .novelos-wf-card__orb-core {
+  animation: novelos-core-spin 2.5s linear infinite, novelos-core-pulse 1.2s ease-in-out infinite;
+}
+
+.novelos-wf-card__orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 140, 255, 0.35);
+  animation: novelos-core-ring 3s ease-in-out infinite;
+}
+
+.novelos-wf-card__preview {
+  margin: 0 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(120, 140, 255, 0.12);
+}
+
+.novelos-wf-card__metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px 14px;
+}
+
+.novelos-wf-card__metric {
+  display: grid;
+  grid-template-columns: 56px 1fr 36px;
+  gap: 8px;
+  align-items: center;
+  font-size: 10px;
+  color: var(--wf-text-muted);
+}
+
+.novelos-wf-card__metric-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.novelos-wf-card__metric-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--novelos-flow-a), var(--novelos-flow-b));
+  box-shadow: 0 0 calc(8px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-secondary);
+  transition: width 0.4s var(--wf-ease-out, ease);
+}
+
+.novelos-wf-card__metric em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--wf-text-secondary);
+}
+
+.novelos-wf-card__hover-status {
+  padding: 8px 16px 12px;
+  font-size: 11px;
+  color: var(--novelos-cyan);
+  border-top: 1px solid rgba(120, 140, 255, 0.12);
+  min-height: 32px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.novelos-wf-card:hover .novelos-wf-card__hover-status {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.novelos-wf-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 12px;
+}
+
+/* —— 模板商店 · 宇宙卡片变体 —— */
+.wf-template-tile.is-featured .wf-universe-tile-accent {
+  background: linear-gradient(
+    90deg,
+    #f59e0b,
+    color-mix(in srgb, #ef4444 70%, #f59e0b)
+  );
+}
+
+.wf-template-tile-title-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wf-template-tile-title-btn:hover .wf-universe-tile-title {
+  color: color-mix(in srgb, var(--wf-tile-accent, var(--wf-accent)) 75%, var(--wf-text));
+}
+
+.wf-template-tile-stars {
+  font-size: 11px !important;
+  color: #fbbf24;
+  letter-spacing: -0.5px;
+}
+
+.wf-template-tile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.wf-template-tile-actions {
+  justify-content: flex-end;
+}
+
+.wf-template-tile-actions .wf-btn-ghost.is-active {
+  color: color-mix(in srgb, var(--wf-tile-accent, var(--wf-accent)) 80%, var(--wf-text));
+  background: color-mix(in srgb, var(--wf-tile-accent, var(--wf-accent)) 10%, var(--wf-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wf-tile-accent, var(--wf-accent)) 22%, transparent);
+}
+
+.novelos-template-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.novelos-template-stars {
+  color: #fbbf24;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.novelos-template-installs {
+  font-size: 11px;
+  color: var(--wf-text-muted);
+}
+
+.novelos-template-installs strong {
+  color: var(--novelos-cyan);
+  font-weight: 600;
+}
+
+.wf-btn-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, var(--novelos-flow-a), color-mix(in srgb, var(--novelos-flow-b) 70%, var(--accent) 30%));
+  box-shadow: 0 4px calc(18px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.wf-btn-download:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px calc(24px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+}
+
+.wf-btn-download:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.wf-btn-download.is-downloaded {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: color-mix(in srgb, var(--wf-green) 18%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--wf-green) 50%, var(--border) 50%) !important;
+  color: var(--wf-green) !important;
+  box-shadow: none !important;
+}
+
+.wf-studio[data-novelos="1"] .wf-asset-market-card--static .wf-asset-market-card-face {
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--wf-asset-accent, var(--wf-accent)) 10%, var(--novelos-card-bg, var(--wf-surface))) 0%,
+      color-mix(in srgb, var(--novelos-card-bg, var(--wf-surface)) 96%, var(--wf-surface)) 55%
+    );
+}
+
+.wf-studio[data-novelos="1"] .wf-btn-raised {
+  background: linear-gradient(135deg, var(--novelos-flow-a), color-mix(in srgb, var(--novelos-flow-b) 60%, var(--accent) 40%));
+  box-shadow: 0 4px calc(18px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+}
+
+.wf-studio[data-novelos="1"] .wf-toolbar-run-btn {
+  background: linear-gradient(135deg, var(--novelos-flow-a), var(--novelos-flow-b));
+  box-shadow: 0 4px calc(20px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-secondary);
+}
+
+.wf-studio[data-novelos="1"] .wf-toolbar-run-btn--stop {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+}
+
+.wf-studio[data-novelos="1"] .wf-my-card,
+.wf-studio[data-novelos="1"] .wf-asset-card {
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 8%), transparent), transparent 44%),
+    var(--novelos-card-bg);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 960px) {
+  .novelos-core__models,
+  .novelos-core__progress {
+    display: none;
+  }
+
+  .novelos-core__status {
+    max-width: 120px;
+  }
+}
+
+.wf-studio[data-novelos="1"] .wf-canvas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+}
+
+.wf-flow-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wf-studio[data-novelos="1"] .wf-my-card-wrap.is-active .novelos-wf-card {
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 45%), var(--border) 55%);
+  box-shadow: 0 0 calc(32px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+}
+
+/* —— 侧栏 Mission Control —— */
+.wf-studio[data-novelos="1"] .wf-studio-nav-promo {
+  padding: 16px;
+  border-radius: 22px;
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 22%), var(--border) 78%);
+  background:
+    radial-gradient(circle at 76% 16%, color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 24%), transparent), transparent 34%),
+    linear-gradient(145deg, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 14%), transparent), color-mix(in srgb, var(--bg-deep) 50%, transparent));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 4%, transparent),
+    0 12px 34px color-mix(in srgb, var(--shadow) 38%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-promo-kicker {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 7px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--novelos-cyan);
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-promo-title {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-promo-art {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--novelos-cyan) 26%, transparent);
+  opacity: 0.72;
+  animation: novelos-radar-spin 12s linear infinite;
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-promo-art span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--novelos-cyan);
+  box-shadow: 0 0 12px var(--novelos-glow-secondary);
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-promo-art span:nth-child(1) { top: 2px; left: 24px; }
+.wf-studio[data-novelos="1"] .wf-studio-nav-promo-art span:nth-child(2) { right: 5px; top: 34px; }
+.wf-studio[data-novelos="1"] .wf-studio-nav-promo-art span:nth-child(3) { left: 8px; bottom: 7px; }
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-telemetry {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-telemetry span {
+  padding: 7px 8px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-surface) 42%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+  font-size: 10px;
+  color: var(--wf-text-muted);
+}
+
+.wf-studio[data-novelos="1"] .wf-studio-nav-telemetry strong {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 15px;
+  color: var(--wf-text);
+}
+
+/* —— 驾驶舱 Mission Control —— */
+.wf-studio[data-novelos="1"] .wf-mission-control {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 92px minmax(280px, auto);
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 16px 18px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 18%), var(--border) 82%);
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 15%), transparent), transparent 44%),
+    radial-gradient(circle at 70% 50%, color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 16%), transparent), transparent 32%),
+    var(--novelos-glass-bg);
+  backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 3%, transparent),
+    0 16px 46px color-mix(in srgb, var(--shadow) 32%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__halo {
+  position: absolute;
+  inset: -40% auto auto -12%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--novelos-glow-primary), transparent 68%);
+  opacity: calc(0.6 * var(--novelos-neon-intensity, 1));
+  pointer-events: none;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--novelos-cyan);
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__copy strong {
+  display: block;
+  font-size: clamp(20px, 2.1vw, 30px);
+  letter-spacing: -0.04em;
+  background: linear-gradient(90deg, var(--novelos-title-from), var(--novelos-title-mid), var(--novelos-title-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__copy p {
+  margin: 6px 0 0;
+  color: var(--wf-text-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__radar {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__radar-ring,
+.wf-studio[data-novelos="1"] .wf-mission-control__radar-core {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__radar-ring {
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--novelos-cyan) 36%, transparent);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--novelos-cyan) 10%, transparent);
+  animation: novelos-radar-pulse 2.6s ease-in-out infinite;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__radar-ring--2 {
+  inset: 14px;
+  animation-delay: -1.2s;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__radar-core {
+  inset: 28px;
+  background: linear-gradient(145deg, var(--novelos-flow-a), var(--novelos-flow-b));
+  box-shadow: 0 0 22px var(--novelos-glow-secondary);
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__stats div,
+.wf-studio[data-novelos="1"] .wf-universe-hero__stats div,
+.wf-studio[data-novelos="1"] .wf-store-hero__stats div {
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 16%), var(--border) 84%);
+  background: color-mix(in srgb, var(--bg-surface) 54%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__stats span,
+.wf-studio[data-novelos="1"] .wf-universe-hero__stats span,
+.wf-studio[data-novelos="1"] .wf-store-hero__stats span {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10px;
+  color: var(--wf-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__stats strong,
+.wf-studio[data-novelos="1"] .wf-universe-hero__stats strong,
+.wf-studio[data-novelos="1"] .wf-store-hero__stats strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--wf-text);
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__progress {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 10px;
+  height: 3px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control__progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--novelos-flow-a), var(--novelos-flow-b));
+  box-shadow: 0 0 14px var(--novelos-glow-secondary);
+  transition: width 0.35s ease;
+}
+
+.wf-studio[data-novelos="1"] .wf-mission-control.is-running .wf-mission-control__halo {
+  animation: novelos-orb-breathe 3s ease-in-out infinite;
+}
+
+/* —— 我的宇宙 / 模板商店 Hero —— */
+.wf-studio[data-novelos="1"] .wf-universe-hero,
+.wf-studio[data-novelos="1"] .wf-store-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(170px, 220px) minmax(320px, auto);
+  align-items: center;
+  gap: 18px;
+  margin: 16px 0;
+  padding: 22px;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 18%), var(--border) 82%);
+  background:
+    radial-gradient(circle at 18% 10%, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 18%), transparent), transparent 36%),
+    radial-gradient(circle at 82% 50%, color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 14%), transparent), transparent 35%),
+    var(--novelos-glass-bg);
+  backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 18px 56px color-mix(in srgb, var(--shadow) 30%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__copy,
+.wf-studio[data-novelos="1"] .wf-store-hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__copy span,
+.wf-studio[data-novelos="1"] .wf-store-hero__copy span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--novelos-cyan);
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__copy strong,
+.wf-studio[data-novelos="1"] .wf-store-hero__copy strong {
+  display: block;
+  max-width: 640px;
+  font-size: clamp(24px, 3vw, 42px);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  background: linear-gradient(90deg, var(--novelos-title-from), var(--novelos-title-mid), var(--novelos-title-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__copy p,
+.wf-studio[data-novelos="1"] .wf-store-hero__copy p {
+  max-width: 520px;
+  margin: 10px 0 0;
+  color: var(--wf-text-muted);
+  line-height: 1.6;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__orb {
+  position: relative;
+  width: 178px;
+  height: 178px;
+  margin: auto;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__orbit {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--novelos-cyan) 26%, transparent);
+  transform: rotate(-18deg) scaleY(0.58);
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__orbit--2 {
+  inset: 38px;
+  transform: rotate(28deg) scaleY(0.68);
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__planet {
+  position: absolute;
+  inset: 54px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 24%, color-mix(in srgb, var(--text-primary) 90%, transparent), transparent 32%),
+    linear-gradient(145deg, var(--novelos-flow-a), var(--novelos-flow-b));
+  box-shadow: 0 0 34px var(--novelos-glow-secondary);
+  animation: novelos-core-spin 10s linear infinite;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__orb i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--novelos-cyan);
+  box-shadow: 0 0 14px var(--novelos-glow-secondary);
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__orb i:nth-of-type(1) { top: 28px; left: 42px; }
+.wf-studio[data-novelos="1"] .wf-universe-hero__orb i:nth-of-type(2) { right: 28px; top: 72px; }
+.wf-studio[data-novelos="1"] .wf-universe-hero__orb i:nth-of-type(3) { bottom: 34px; left: 70px; }
+
+.wf-studio[data-novelos="1"] .wf-universe-hero__stats,
+.wf-studio[data-novelos="1"] .wf-store-hero__stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wf-studio[data-novelos="1"] .wf-store-hero {
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, auto) 160px;
+}
+
+.wf-studio[data-novelos="1"] .wf-store-hero__beam {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, transparent 0 28%, color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 16%), transparent) 46%, transparent 62%),
+    repeating-linear-gradient(90deg, transparent 0 44px, color-mix(in srgb, var(--text-primary) 5%, transparent) 45px 46px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.wf-studio[data-novelos="1"] .wf-store-hero__stack {
+  position: relative;
+  width: 136px;
+  height: 126px;
+  margin: auto;
+  transform: perspective(500px) rotateX(58deg) rotateZ(-24deg);
+}
+
+.wf-studio[data-novelos="1"] .wf-store-hero__stack span {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--novelos-cyan) 30%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--novelos-accent-neon) 22%, transparent), color-mix(in srgb, var(--novelos-cyan) 10%, transparent));
+  box-shadow: 0 18px 34px color-mix(in srgb, var(--shadow) 38%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-store-hero__stack span:nth-child(2) {
+  transform: translate(18px, 18px);
+  opacity: 0.72;
+}
+
+.wf-studio[data-novelos="1"] .wf-store-hero__stack span:nth-child(3) {
+  transform: translate(36px, 36px);
+  opacity: 0.42;
+}
+
+/* —— 创作资产中心 · 燃料库 —— */
+.wf-studio[data-novelos="1"] .wf-assets-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 0;
+  background:
+    radial-gradient(circle at 18% 24%, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 18%), transparent), transparent 36%),
+    radial-gradient(circle at 82% 12%, color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 14%), transparent), transparent 34%),
+    var(--novelos-glass-bg);
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 18%), var(--border) 82%);
+  box-shadow: 0 18px 56px color-mix(in srgb, var(--shadow) 30%, transparent);
+}
+
+.wf-studio[data-novelos="1"] .wf-assets-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, transparent 0 22%, color-mix(in srgb, var(--novelos-cyan) 10%, transparent) 42%, transparent 62%),
+    repeating-linear-gradient(90deg, transparent 0 52px, color-mix(in srgb, var(--text-primary) 4%, transparent) 53px 54px);
+  opacity: calc(0.7 * var(--novelos-neon-intensity, 1));
+  pointer-events: none;
+}
+
+.wf-studio[data-novelos="1"] .wf-assets-hero-main,
+.wf-studio[data-novelos="1"] .wf-assets-stat-card {
+  position: relative;
+  z-index: 1;
+  border-color: color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 16%), var(--border) 84%);
+  background: color-mix(in srgb, var(--bg-surface) 52%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.wf-studio[data-novelos="1"] .wf-assets-hero-main {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wf-studio[data-novelos="1"] .wf-assets-hero-main h3 {
+  max-width: 680px;
+  font-size: clamp(24px, 3vw, 42px);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  background: linear-gradient(90deg, var(--novelos-title-from), var(--novelos-title-mid), var(--novelos-title-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wf-studio[data-novelos="1"] .wf-assets-stat-card {
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wf-studio[data-novelos="1"] .wf-assets-stat-card::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -45% 20%;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--novelos-glow-primary), transparent 70%);
+  opacity: 0.5;
+}
+
+.wf-studio[data-novelos="1"] .wf-assets-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 36%), var(--border) 64%);
+  box-shadow: 0 12px 34px color-mix(in srgb, var(--shadow) 35%, transparent), 0 0 24px var(--novelos-glow-primary);
+}
+
+.wf-studio[data-novelos="1"] .wf-assets-stat-card strong {
+  color: var(--wf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.wf-studio[data-novelos="1"] .wf-assets-toolbar,
+.wf-studio[data-novelos="1"] .wf-assets-presets,
+.wf-studio[data-novelos="1"] .wf-assets-create {
+  background: var(--novelos-glass-bg);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-color: var(--wf-glass-border);
+}
+
+.wf-studio[data-novelos="1"] .wf-asset-preset-card,
+.wf-studio[data-novelos="1"] .wf-assets-system-item {
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 8%), transparent), transparent 52%),
+    color-mix(in srgb, var(--bg-surface) 60%, transparent);
+  border-color: color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 16%), var(--border) 84%);
+  backdrop-filter: blur(10px);
+}
+
+.wf-studio[data-novelos="1"] .wf-asset-preset-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 34%), var(--border) 66%);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--shadow) 34%, transparent), 0 0 24px var(--novelos-glow-primary);
+}
+
+.wf-studio[data-novelos="1"] .wf-asset-preset-icon,
+.wf-studio[data-novelos="1"] .wf-assets-create-preview > span {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--novelos-flow-a) 34%, transparent), color-mix(in srgb, var(--novelos-flow-b) 18%, transparent));
+  box-shadow: 0 0 18px var(--novelos-glow-secondary);
+}
+
+.wf-studio[data-novelos="1"] .wf-asset-card {
+  border-color: color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 16%), var(--border) 84%);
+  box-shadow: var(--wf-card-shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wf-studio[data-novelos="1"] .wf-asset-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--novelos-cyan) calc(var(--novelos-neon-intensity, 1) * 34%), var(--border) 66%);
+  box-shadow: 0 16px 42px color-mix(in srgb, var(--shadow) 40%, transparent), 0 0 28px var(--novelos-glow-primary);
+}
+
+.wf-studio[data-novelos="1"] .wf-asset-card.is-fav {
+  border-color: color-mix(in srgb, #fbbf24 42%, var(--border) 58%);
+  box-shadow: 0 0 24px color-mix(in srgb, #fbbf24 16%, transparent);
+}
+
+@keyframes novelos-radar-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes novelos-radar-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.12); opacity: 0.28; }
+}
+
+@media (max-width: 1180px) {
+  .wf-studio[data-novelos="1"] .wf-mission-control,
+  .wf-studio[data-novelos="1"] .wf-universe-hero,
+  .wf-studio[data-novelos="1"] .wf-store-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .wf-studio[data-novelos="1"] .wf-mission-control__radar,
+  .wf-studio[data-novelos="1"] .wf-universe-hero__orb,
+  .wf-studio[data-novelos="1"] .wf-store-hero__stack {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .novelos-ambience__orb,
+  .novelos-ambience__stars,
+  .novelos-core__sphere,
+  .novelos-core__ring,
+  .novelos-wf-card__orb-core,
+  .wf-studio[data-novelos="1"] .wf-studio-nav-promo-art,
+  .wf-studio[data-novelos="1"] .wf-mission-control__radar-ring,
+  .wf-studio[data-novelos="1"] .wf-mission-control.is-running .wf-mission-control__halo,
+  .wf-studio[data-novelos="1"] .wf-universe-hero__planet,
+  .wf-edge-flow,
+  .wf-studio[data-novelos="1"] .workflow-node-card.is-active {
+    animation: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   NovelOS 第三轮体验升级：命令面板 / 宇宙星图 / 运行洞察 / 模板详情
+   ══════════════════════════════════════════════════════════ */
+
+/* —— 侧栏快速指令入口 —— */
+.wf-studio-cmdk-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 30%, var(--border) 70%);
+  background: color-mix(in srgb, var(--accent) calc(var(--novelos-neon-intensity, 1) * 6%), transparent);
+  color: var(--wf-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.wf-studio-cmdk-btn:hover {
+  border-color: color-mix(in srgb, var(--novelos-cyan) 45%, var(--border) 55%);
+  color: var(--wf-text);
+  box-shadow: 0 0 calc(14px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-secondary);
+}
+
+.wf-studio-cmdk-btn kbd {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--wf-border);
+  background: var(--wf-surface-muted);
+  font-size: 10px;
+  font-family: inherit;
+  color: var(--wf-text-muted);
+}
+
+/* —— 命令面板（Ctrl+K）—— */
+.wf-cmdk-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.wf-cmdk-portal .wf-cmdk-backdrop {
+  pointer-events: auto;
+  align-items: flex-start;
+  padding-top: clamp(60px, 14vh, 160px);
+  background: color-mix(in srgb, var(--novelos-deep, var(--bg-base, #0b1020)) 50%, transparent);
+}
+
+.wf-cmdk {
+  width: min(620px, calc(100vw - 32px));
+  max-height: min(520px, 70vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid var(--wf-glass-border, var(--wf-border));
+  background: var(--wf-elevated, var(--bg-elevated));
+  color: var(--wf-text);
+  box-shadow:
+    var(--wf-shadow-lg, 0 24px 80px rgba(15, 23, 42, 0.2)),
+    0 0 calc(24px * var(--novelos-neon-intensity, 0.65)) var(--novelos-glow-primary, transparent);
+  overflow: hidden;
+  animation: wf-cmdk-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes wf-cmdk-in {
+  from { transform: translateY(-8px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.wf-cmdk-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--wf-border);
+  color: var(--wf-accent-light);
+}
+
+.wf-cmdk-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--wf-text);
+  font-size: 15px;
+}
+
+.wf-cmdk-input::placeholder {
+  color: var(--wf-text-muted);
+}
+
+.wf-cmdk-input-wrap kbd,
+.wf-cmdk-foot kbd {
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--wf-border);
+  background: var(--wf-surface-muted);
+  font-size: 10px;
+  font-family: inherit;
+  color: var(--wf-text-muted);
+}
+
+.wf-cmdk-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.wf-cmdk-group {
+  padding: 8px 10px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--wf-text-muted);
+}
+
+.wf-cmdk-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--wf-text-secondary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wf-cmdk-item.is-active {
+  background: color-mix(in srgb, var(--wf-accent) 14%, var(--wf-surface));
+  border-color: color-mix(in srgb, var(--wf-accent) 28%, var(--wf-border) 72%);
+  color: var(--wf-text);
+}
+
+.wf-cmdk-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--wf-accent-light);
+  flex-shrink: 0;
+}
+
+.wf-cmdk-item-label {
+  flex-shrink: 0;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wf-cmdk-item-hint {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--wf-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wf-cmdk-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--wf-text-muted);
+  font-size: 13px;
+}
+
+.wf-cmdk-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--wf-border);
+  font-size: 11px;
+  color: var(--wf-text-muted);
+}
+
+.wf-cmdk-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wf-cmdk-foot-brand {
+  margin-left: auto;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--novelos-title-mid), var(--novelos-title-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* —— 我的宇宙：列表 / 星图切换 —— */
+.wf-view-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.wf-universe-mode-toggle {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 10px;
+  border: none;
+  background: color-mix(in srgb, var(--wf-surface-muted) 75%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wf-border) 60%, transparent);
+}
+
+.wf-universe-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wf-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.wf-universe-mode-btn.is-active {
+  background: var(--wf-surface);
+  color: var(--wf-text);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+/* —— 宇宙星图 —— */
+.wf-universe-graph {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wf-universe-graph-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid var(--wf-border);
+  border-radius: 16px;
+  background: var(--novelos-glass-bg);
+  backdrop-filter: blur(14px);
+}
+
+.wf-universe-graph-search {
+  flex: 1;
+  min-width: 200px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--wf-border);
+  background: var(--wf-surface);
+  color: inherit;
+}
+
+.wf-universe-graph-filters {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wf-universe-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--wf-border);
+  background: transparent;
+  color: var(--wf-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.wf-universe-filter.is-on {
+  border-color: color-mix(in srgb, var(--filter-color, var(--accent)) 55%, var(--border) 45%);
+  background: color-mix(in srgb, var(--filter-color, var(--accent)) 12%, transparent);
+  color: var(--wf-text);
+}
+
+.wf-universe-filter-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--filter-color, var(--accent));
+  opacity: 0.4;
+}
+
+.wf-universe-filter.is-on .wf-universe-filter-dot {
+  opacity: 1;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--filter-color, var(--accent)) 60%, transparent);
+}
+
+.wf-universe-filter em {
+  font-style: normal;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.wf-universe-graph-stage {
+  position: relative;
+  min-height: 520px;
+  height: clamp(520px, 62vh, 760px);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border) 80%);
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 42%, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 10%), transparent), transparent 70%),
+    var(--novelos-canvas-bg);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.wf-universe-graph-stage:active {
+  cursor: grabbing;
+}
+
+.wf-universe-graph-svg {
+  display: block;
+}
+
+.wf-universe-link {
+  stroke: color-mix(in srgb, var(--accent) 32%, transparent);
+  stroke-width: 1.2;
+  transition: opacity 0.2s;
+}
+
+.wf-universe-link.is-drives {
+  stroke: color-mix(in srgb, var(--novelos-cyan) 55%, transparent);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 4;
+}
+
+.wf-universe-link.is-fuels {
+  stroke: color-mix(in srgb, #64d2a3 45%, transparent);
+}
+
+.wf-universe-link.is-dim {
+  opacity: 0.12;
+}
+
+.wf-universe-node {
+  transition: opacity 0.2s;
+}
+
+.wf-universe-node.is-dim {
+  opacity: 0.22;
+}
+
+.wf-universe-node-label {
+  fill: var(--wf-text-secondary);
+  pointer-events: none;
+  font-weight: 600;
+}
+
+.wf-universe-node.is-focus .wf-universe-node-label {
+  fill: var(--wf-text);
+}
+
+.wf-universe-node-halo {
+  animation: wf-universe-halo 1.8s ease-in-out infinite;
+}
+
+@keyframes wf-universe-halo {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.15; }
+}
+
+.wf-universe-graph-boot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--wf-text-muted);
+  font-size: 13px;
+  z-index: 2;
+}
+
+.wf-universe-graph-boot-orb {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--novelos-flow-a), var(--novelos-flow-b));
+  box-shadow: 0 0 calc(30px * var(--novelos-neon-intensity, 1)) var(--novelos-glow-primary);
+  animation: novelos-core-pulse 1.4s ease-in-out infinite;
+}
+
+.wf-universe-graph-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.wf-universe-graph-empty p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--wf-text);
+}
+
+.wf-universe-graph-empty > span {
+  color: var(--wf-text-muted);
+  font-size: 13px;
+}
+
+.wf-universe-graph-empty-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.wf-universe-detail {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: min(300px, calc(100% - 32px));
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border) 70%);
+  background: color-mix(in srgb, var(--novelos-glass-bg) 92%, var(--bg-deep) 8%);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 16px 48px color-mix(in srgb, var(--shadow) 50%, transparent);
+  z-index: 3;
+  animation: wf-cmdk-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wf-universe-detail header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.wf-universe-detail-dot {
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.wf-universe-detail header strong {
+  display: block;
+  font-size: 14px;
+  color: var(--wf-text);
+}
+
+.wf-universe-detail header span:not(.wf-universe-detail-dot) {
+  display: block;
+  font-size: 11px;
+  color: var(--wf-text-muted);
+  margin-top: 2px;
+}
+
+.wf-universe-detail-close {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wf-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.wf-universe-detail-close:hover {
+  background: var(--wf-surface-hover);
+  color: var(--wf-text);
+}
+
+.wf-universe-detail p {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--wf-text-secondary);
+  line-height: 1.55;
+}
+
+.wf-universe-detail-progress {
+  margin-top: 10px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--wf-surface-muted);
+  overflow: hidden;
+}
+
+.wf-universe-detail-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--novelos-flow-a), var(--novelos-flow-b));
+}
+
+.wf-universe-detail footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* —— 运行洞察 —— */
+.wf-run-insights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.wf-run-insights--empty {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--wf-text-muted);
+  gap: 4px;
+}
+
+.wf-run-insights--empty p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--wf-text-secondary);
+}
+
+.wf-run-insights--empty span {
+  font-size: 12px;
+}
+
+.wf-run-insights-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.wf-run-insights-kpi {
+  padding: 10px 12px;
+  border: 1px solid var(--wf-border);
+  border-radius: 12px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 6%), transparent), transparent 55%),
+    var(--wf-surface-muted);
+}
+
+.wf-run-insights-kpi > span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wf-text-muted);
+}
+
+.wf-run-insights-kpi strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  color: var(--wf-text);
+}
+
+.wf-run-insights-kpi strong em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--wf-text-muted);
+}
+
+.wf-run-insights-kpi-text {
+  font-size: 13px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wf-run-insights-kpi.is-error strong {
+  color: var(--wf-red);
+}
+
+.wf-run-insights-kpi-bar {
+  margin-top: 6px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wf-text-muted) 15%, transparent);
+  overflow: hidden;
+}
+
+.wf-run-insights-kpi-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--novelos-flow-a), var(--novelos-flow-b));
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wf-run-insights-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wf-run-insights-row {
+  display: grid;
+  grid-template-columns: 12px minmax(120px, 0.9fr) 1.4fr 70px 80px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--wf-border);
+  border-radius: 10px;
+  background: var(--wf-surface-muted);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+}
+
+.wf-run-insights-row:hover {
+  border-color: color-mix(in srgb, var(--layer-color, var(--accent)) 45%, var(--border) 55%);
+  transform: translateX(2px);
+}
+
+.wf-run-insights-row-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--layer-color, var(--accent));
+  opacity: 0.45;
+}
+
+.wf-run-insights-row.is-active .wf-run-insights-row-dot {
+  opacity: 1;
+  box-shadow: 0 0 10px var(--layer-color, var(--accent));
+  animation: wf-insights-dot-pulse 1.1s ease-in-out infinite;
+}
+
+.wf-run-insights-row.is-done .wf-run-insights-row-dot {
+  background: var(--wf-green);
+  opacity: 1;
+}
+
+.wf-run-insights-row.is-error {
+  border-color: color-mix(in srgb, var(--wf-red) 40%, var(--border) 60%);
+}
+
+.wf-run-insights-row.is-error .wf-run-insights-row-dot {
+  background: var(--wf-red);
+  opacity: 1;
+}
+
+@keyframes wf-insights-dot-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+
+.wf-run-insights-row-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wf-run-insights-row-label strong {
+  font-size: 12px;
+  color: var(--wf-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wf-run-insights-row-label em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--wf-text-muted);
+}
+
+.wf-run-insights-row-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wf-text-muted) 12%, transparent);
+  overflow: hidden;
+}
+
+.wf-run-insights-row-bar > span:not(.wf-run-insights-row-bar-live) {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--layer-color, var(--accent)) 75%, transparent), var(--layer-color, var(--accent)));
+  transition: width 0.4s ease;
+}
+
+.wf-run-insights-row-bar-live {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--novelos-cyan) 40%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: wf-insights-bar-flow 1.2s linear infinite;
+}
+
+@keyframes wf-insights-bar-flow {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.wf-run-insights-row-duration,
+.wf-run-insights-row-chars {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--wf-text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* —— Dock / 表格联动 —— */
+.wf-log-table-row.is-clickable,
+.wf-var-table-grid tr.is-clickable {
+  cursor: pointer;
+}
+
+.wf-log-table-row.is-clickable:hover td,
+.wf-var-table-grid tr.is-clickable:hover td {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--wf-text);
+}
+
+button.wf-dock-node-row,
+button.wf-dock-issue-row {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s, transform 0.18s;
+}
+
+button.wf-dock-node-row:hover,
+button.wf-dock-issue-row:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border) 60%);
+  transform: translateX(2px);
+}
+
+/* —— 模板商店：搜索 / 排序 / 详情 / 安装反馈 —— */
+.wf-template-filter-group--tools {
+  margin-left: auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.wf-template-search {
+  min-width: 200px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--wf-border);
+  background: var(--wf-surface);
+  color: inherit;
+  font-size: 12px;
+}
+
+.wf-template-filter-group--tools select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--wf-border);
+  background: var(--wf-surface);
+  color: inherit;
+  font-size: 12px;
+}
+
+button.wf-template-card-top {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wf-template-tile.is-just-downloaded {
+  animation: wf-template-installed 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes wf-template-installed {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wf-green) 55%, transparent); }
+  35% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--wf-green) 22%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.wf-template-detail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(480px, 92vw);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border) 70%);
+  background: color-mix(in srgb, var(--novelos-glass-bg) 94%, var(--bg-deep) 6%);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: -24px 0 80px color-mix(in srgb, var(--shadow) 55%, transparent);
+  animation: wf-template-detail-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+}
+
+@keyframes wf-template-detail-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.wf-template-detail-head {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border-bottom: 1px solid var(--wf-border);
+}
+
+.wf-template-detail-cover {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--wf-border);
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 30%, color-mix(in srgb, var(--novelos-accent-neon) calc(var(--novelos-neon-intensity, 1) * 14%), transparent), transparent 70%),
+    var(--novelos-canvas-bg);
+}
+
+.wf-template-detail-icon {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 20px;
+  filter: drop-shadow(0 2px 6px var(--novelos-glow-primary));
+}
+
+.wf-template-detail-title {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wf-template-detail-title h3 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--wf-text);
+}
+
+.wf-template-detail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--wf-border);
+  border-radius: 9px;
+  background: var(--wf-surface-muted);
+  color: var(--wf-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.wf-template-detail-close:hover {
+  color: var(--wf-text);
+  border-color: var(--wf-border-strong);
+}
+
+.wf-template-detail-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wf-template-detail-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--wf-text-secondary);
+}
+
+.wf-template-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.wf-template-detail-stats > div {
+  padding: 10px;
+  border: 1px solid var(--wf-border);
+  border-radius: 12px;
+  background: var(--wf-surface-muted);
+  text-align: center;
+}
+
+.wf-template-detail-stats span {
+  display: block;
+  font-size: 10px;
+  color: var(--wf-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.wf-template-detail-stats strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 16px;
+  color: var(--wf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.wf-template-detail-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wf-template-detail-layer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--layer-color, var(--accent)) 40%, var(--border) 60%);
+  background: color-mix(in srgb, var(--layer-color, var(--accent)) 10%, transparent);
+  font-size: 11px;
+  color: var(--wf-text-secondary);
+}
+
+.wf-template-detail-layer i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--layer-color, var(--accent));
+}
+
+.wf-template-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wf-template-detail-nodes h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--wf-text);
+}
+
+.wf-template-detail-foot {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--wf-border);
+}
+
+.wf-template-detail-foot .wf-btn-raised {
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .wf-run-insights-row {
+    grid-template-columns: 12px 1fr 60px;
+  }
+
+  .wf-run-insights-row-bar,
+  .wf-run-insights-row-chars {
+    display: none;
+  }
+
+  .wf-template-detail-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wf-view-head-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-cmdk,
+  .wf-universe-detail,
+  .wf-market-panel,
+  .wf-template-detail,
+  .wf-template-tile.is-just-downloaded,
+  .wf-universe-node-halo,
+  .wf-universe-graph-boot-orb,
+  .wf-run-insights-row-bar-live,
+  .wf-run-insights-row.is-active .wf-run-insights-row-dot,
+  .novelos-core__sphere,
+  .novelos-core__ring,
+  .novelos-ambience__orb,
+  .novelos-ambience__stars,
+  .wf-edge-flow {
+    animation: none !important;
+  }
+
+  .novelos-ambience.is-theme-fading {
+    transition: none !important;
+  }
+}
+
+/* —— Sprint 批量优化新增 —— */
+.wf-studio[data-novelos="1"] {
+  transition: background 0.35s ease, color 0.25s ease;
+}
+
+.novelos-ambience {
+  transition: opacity 0.35s ease;
+}
+
+.novelos-ambience.is-theme-fading {
+  opacity: 0.72;
+}
+
+.wf-edge.is-pending {
+  opacity: 0.45;
+}
+
+.wf-toolbar-layout-select {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--wf-glass-border, var(--border));
+  background: var(--novelos-glass-bg, transparent);
+  color: var(--wf-text-secondary, var(--text-secondary));
+  cursor: pointer;
+}
+
+.wf-my-library-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.wf-my-library-tab {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--wf-text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.wf-my-library-tab.is-active {
+  color: var(--wf-accent-light);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.novelos-wf-card[role="button"] {
+  cursor: pointer;
+}
+
+.novelos-wf-card__star {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--wf-glass-border);
+  background: var(--novelos-glass-bg);
+  color: var(--wf-text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.novelos-wf-card__star.is-on {
+  color: #fbbf24;
+  border-color: color-mix(in srgb, #fbbf24 40%, transparent);
+}
+
+.novelos-wf-card__quick-actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 12px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.novelos-wf-card:hover .novelos-wf-card__quick-actions,
+.novelos-wf-card:focus-within .novelos-wf-card__quick-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.novelos-wf-card__quick-actions button {
+  flex: 1;
+  font-size: 11px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--wf-glass-border);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--wf-text-secondary);
+  cursor: pointer;
+}
+
+.wf-my-card-wrap.is-fav .novelos-wf-card {
+  border-color: color-mix(in srgb, #fbbf24 30%, var(--border) 70%);
+}
+
+.wf-assets-category-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.wf-assets-category-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--wf-glass-border);
+  background: var(--novelos-glass-bg);
+  color: var(--wf-text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wf-assets-category-tab.is-active {
+  border-color: color-mix(in srgb, var(--cat-color, var(--accent)) 45%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cat-color, var(--accent)) 15%, transparent);
+  color: var(--text-primary);
+}
+
+.wf-assets-category-tab__icon {
+  font-size: 15px;
+}
+
+.novelos-picker .workflow-picker-header h3 {
+  font-family: var(--theme-font-display, inherit);
+}
+
+.novelos-picker .wf-view-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wf-accent-light);
+}
+
+/* —— 宇宙星图 · 苹果风（完整） —— */
+.wf-universe-graph--apple {
+  gap: 10px;
+}
+
+.wf-universe-graph--apple .wf-universe-graph-toolbar--apple {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--wf-surface) 90%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wf-border) 60%, transparent);
+}
+
+.wf-universe-graph-stage--apple {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 30%, color-mix(in srgb, #007aff 4%, transparent), transparent 65%),
+    color-mix(in srgb, var(--wf-surface-muted) 40%, var(--wf-surface));
+  background-image:
+    radial-gradient(ellipse 90% 70% at 50% 30%, color-mix(in srgb, #007aff 4%, transparent), transparent 65%),
+    radial-gradient(color-mix(in srgb, var(--wf-text-muted) 12%, transparent) 0.8px, transparent 0.8px);
+  background-size: auto, 20px 20px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wf-border) 55%, transparent);
+}
+
+.wf-universe-graph-stage--apple.is-dragging {
+  cursor: grabbing;
+}
+
+.wf-universe-graph-panel-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--wf-surface) 94%, transparent), transparent);
+  pointer-events: none;
+}
+
+.wf-universe-graph-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--wf-text);
+  pointer-events: auto;
+}
+
+.wf-universe-graph-panel-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.wf-universe-tool-btn {
+  height: 28px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--wf-surface-muted) 70%, var(--wf-surface));
+  color: var(--wf-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wf-border) 55%, transparent);
+  transition: background 0.15s, color 0.15s;
+}
+
+.wf-universe-tool-btn:hover {
+  background: color-mix(in srgb, var(--wf-surface-muted) 90%, var(--wf-surface));
+  color: var(--wf-text);
+}
+
+.wf-universe-zoom-group {
+  display: inline-flex;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wf-border) 55%, transparent);
+}
+
+.wf-universe-zoom-group .wf-universe-zoom-btn {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  border-right: 1px solid color-mix(in srgb, var(--wf-border) 45%, transparent);
+}
+
+.wf-universe-zoom-group .wf-universe-zoom-btn:last-child {
+  border-right: none;
+}
+
+.wf-universe-zoom-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--wf-surface-muted) 60%, var(--wf-surface));
+  color: var(--wf-text);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wf-universe-graph-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--wf-text-muted);
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 连线 */
+.wf-universe-link--apple {
+  stroke: color-mix(in srgb, var(--wf-text-muted) 28%, #d1d1d6);
+  stroke-width: 1;
+  transition: stroke 0.2s ease, opacity 0.2s ease, stroke-width 0.12s ease;
+}
+
+.wf-universe-link--apple.is-dim {
+  opacity: 0.12;
+}
+
+.wf-universe-link--apple.is-active {
+  stroke: #007aff;
+  stroke-width: 1.6;
+  opacity: 1;
+}
+
+.wf-universe-link--apple.is-web {
+  stroke: color-mix(in srgb, #007aff 75%, #d1d1d6);
+  opacity: 0.85;
+}
+
+.wf-universe-link--apple.is-web.is-taut {
+  stroke: #007aff;
+  opacity: 0.9;
+}
+
+.wf-universe-link--apple.is-web.is-stretch {
+  stroke: #007aff;
+  opacity: 1;
+}
+
+.wf-universe-web-ray {
+  stroke: color-mix(in srgb, #007aff 35%, transparent);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 4;
+  pointer-events: none;
+  animation: wf-web-ray-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes wf-web-ray-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.55; }
+}
+
+.wf-universe-link-label-bg {
+  fill: color-mix(in srgb, var(--wf-surface) 96%, white);
+  stroke: none;
+}
+
+.wf-universe-link-label-text {
+  fill: var(--wf-text-muted);
+  font-size: 9px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+}
+
+/* 节点 */
+.wf-universe-node--apple {
+  transition: opacity 0.25s ease;
+}
+
+.wf-universe-node--apple.is-dim {
+  opacity: 0.25;
+}
+
+.wf-universe-node--apple.is-dragging {
+  opacity: 1;
+}
+
+.wf-universe-node-drag-ring {
+  stroke: color-mix(in srgb, #007aff 50%, transparent);
+  stroke-width: 1;
+  animation: wf-drag-ring 1.6s ease-in-out infinite;
+}
+
+@keyframes wf-drag-ring {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.65; }
+}
+
+.wf-universe-node-label--apple {
+  fill: var(--wf-text-secondary, var(--wf-text-muted));
+  font-size: 10px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.wf-universe-node--apple.is-focus .wf-universe-node-label--apple,
+.wf-universe-node--apple.is-dragging .wf-universe-node-label--apple {
+  fill: var(--wf-text);
+  font-weight: 600;
+}
+
+.wf-universe-graph-stage--apple.is-dragging .wf-universe-node--apple:not(.is-dragging):not(.is-web-neighbor) {
+  opacity: 0.3;
+}
+
+.wf-universe-node--apple.is-web-neighbor {
+  opacity: 0.88;
+}
+
+.wf-universe-graph-stage--apple.is-dragging .wf-universe-link--apple:not(.is-web) {
+  opacity: 0.1;
+}
+
+/* 图例 */
+.wf-universe-legend--apple {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 5;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--wf-surface) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  border: 1px solid color-mix(in srgb, var(--wf-border) 50%, transparent);
+}
+
+.wf-universe-legend--apple .wf-universe-legend-title {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wf-text-muted);
+}
+
+.wf-universe-legend--apple .wf-universe-legend-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+}
+
+.wf-universe-legend--apple .wf-universe-legend-dot {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.wf-universe-legend--apple .wf-universe-legend-item {
+  font-size: 11px;
+  color: var(--wf-text-secondary, var(--wf-text-muted));
+}
+
+/* 详情浮层 */
+.wf-universe-detail--apple {
+  right: 16px;
+  top: 52px;
+  width: min(280px, calc(100% - 32px));
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--wf-surface) 92%, transparent);
+  backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.12), inset 0 0 0 1px color-mix(in srgb, var(--wf-border) 50%, transparent);
+  overflow: hidden;
+}
+
+.wf-universe-detail--apple .wf-universe-detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--wf-border) 40%, transparent);
+}
+
+.wf-universe-detail--apple .wf-universe-detail-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--wf-text);
+}
+
+.wf-universe-detail--apple .wf-universe-detail-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--wf-text-muted);
+}
+
+.wf-universe-detail--apple .wf-universe-detail-section {
+  padding: 10px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--wf-border) 30%, transparent);
+}
+
+.wf-universe-detail--apple .wf-universe-detail-summary {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--wf-text-secondary, var(--wf-text-muted));
+}
+
+.wf-universe-detail--apple .wf-universe-detail-progress-bar span {
+  background: #007aff;
+}
+
+.wf-universe-detail--apple .wf-universe-detail-footer {
+  padding: 12px 16px 14px;
+}
+
+.wf-universe-graph-boot--apple {
+  color: var(--wf-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wf-universe-graph-boot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #007aff;
+  animation: wf-universe-boot-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes wf-universe-boot-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.wf-universe-graph-empty--apple .wf-universe-graph-empty-icon {
+  font-size: 36px;
+  opacity: 0.12;
+}
+
+/* —— 宇宙星图 · MiroFish 风格 —— */
+.wf-universe-graph--miro {
+  gap: 10px;
+}
+
+.wf-universe-graph-toolbar--miro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--wf-surface) 88%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wf-border) 65%, transparent);
+}
+
+.wf-universe-graph-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.wf-universe-graph-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wf-text-muted);
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.wf-universe-graph-toggle:hover {
+  color: var(--wf-text);
+  background: color-mix(in srgb, var(--wf-surface-muted) 60%, transparent);
+}
+
+.wf-universe-graph-toggle input {
+  accent-color: var(--wf-accent);
+}
+
+.wf-universe-zoom-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid color-mix(in srgb, var(--wf-border) 80%, transparent);
+  border-radius: 8px;
+  background: var(--wf-surface);
+  color: var(--wf-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.wf-universe-zoom-btn:hover {
+  background: color-mix(in srgb, var(--wf-surface-muted) 70%, var(--wf-surface));
+  border-color: color-mix(in srgb, var(--wf-border) 100%, transparent);
+}
+
+.wf-universe-graph-stage--miro {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fafafa;
+  background-image: radial-gradient(#d0d0d0 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  box-shadow: inset 0 0 0 1px #eaeaea;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-graph-stage--miro {
+  background-color: color-mix(in srgb, var(--novelos-canvas-bg, #0a0a12) 94%, #fafafa 6%);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--wf-text-muted) 22%, transparent) 1px,
+    transparent 1px
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wf-border) 50%, transparent);
+}
+
+/* 画布内顶栏 — MiroFish panel-header */
+.wf-universe-graph-panel-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-graph-panel-head {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--wf-surface) 96%, transparent), transparent);
+}
+
+.wf-universe-graph-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  pointer-events: auto;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-graph-panel-title {
+  color: var(--wf-text);
+}
+
+.wf-universe-graph-panel-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.wf-universe-tool-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fff;
+  color: #666;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.wf-universe-tool-btn:hover {
+  background: #f5f5f5;
+  color: #000;
+  border-color: #ccc;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-tool-btn {
+  background: color-mix(in srgb, var(--wf-surface) 90%, transparent);
+  border-color: color-mix(in srgb, var(--wf-border) 80%, transparent);
+  color: var(--wf-text-muted);
+}
+
+.wf-universe-graph-context {
+  display: none;
+}
+
+.wf-universe-graph-boot--miro {
+  color: var(--wf-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wf-universe-graph-empty--miro .wf-universe-graph-empty-icon {
+  font-size: 42px;
+  opacity: 0.15;
+  margin-bottom: 8px;
+}
+
+.wf-universe-cluster-halo {
+  display: none;
+}
+
+/* MiroFish 连线：默认浅灰，选中品红辐射 */
+.wf-universe-link--miro {
+  stroke: #c0c0c0;
+  stroke-width: 1.5;
+  transition: stroke 0.18s, opacity 0.18s, stroke-width 0.18s;
+}
+
+.wf-universe-link--miro.is-dim {
+  opacity: 0.08;
+}
+
+.wf-universe-link--miro.is-active {
+  stroke: #e91e63;
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+/* 拖拽蜘蛛网：关联边高亮 + 拉伸反馈 */
+.wf-universe-graph-stage--miro.is-dragging {
+  cursor: grabbing;
+}
+
+.wf-universe-link--miro.is-web {
+  stroke: #e91e63;
+  opacity: 0.75;
+  transition: stroke-width 0.08s linear, opacity 0.08s linear;
+}
+
+.wf-universe-link--miro.is-web.is-taut {
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+.wf-universe-link--miro.is-web.is-stretch {
+  stroke-width: 2.8;
+  opacity: 1;
+  stroke-dasharray: none;
+}
+
+.wf-universe-link-labels .is-web .wf-universe-link-label-text {
+  fill: #e91e63;
+  font-weight: 600;
+}
+
+.wf-universe-node--miro.is-dragging {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(233, 30, 99, 0.35));
+}
+
+.wf-universe-node-web-halo {
+  animation: wf-universe-web-pulse 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wf-universe-web-pulse {
+  0%, 100% { opacity: 0.3; r: inherit; }
+  50% { opacity: 0.55; }
+}
+
+.wf-universe-graph-stage--miro.is-dragging .wf-universe-node--miro:not(.is-dragging):not(.is-web-neighbor) {
+  opacity: 0.35;
+}
+
+.wf-universe-node--miro.is-web-neighbor {
+  opacity: 0.92;
+}
+
+.wf-universe-graph-stage--miro.is-dragging .wf-universe-link--miro:not(.is-web) {
+  opacity: 0.12;
+}
+
+.wf-universe-link-label-bg {
+  fill: rgba(255, 255, 255, 0.95);
+  stroke: none;
+}
+
+.wf-universe-link-label-text {
+  fill: #666;
+  font-size: 9px;
+  font-weight: 500;
+  font-family: system-ui, -apple-system, sans-serif;
+  pointer-events: none;
+}
+
+.wf-universe-link-labels .is-dim {
+  opacity: 0.1;
+}
+
+.wf-universe-link-labels .is-active .wf-universe-link-label-text {
+  fill: #e91e63;
+  font-weight: 600;
+}
+
+.wf-universe-node--miro {
+  transition: opacity 0.2s;
+}
+
+.wf-universe-node--miro.is-dim {
+  opacity: 0.2;
+}
+
+.wf-universe-node--miro.is-focus {
+  opacity: 1;
+}
+
+.wf-universe-node-glow,
+.wf-universe-node-fn-bg {
+  display: none;
+}
+
+.wf-universe-node-label--miro {
+  fill: #333;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  pointer-events: none;
+}
+
+.wf-universe-node--miro.is-dim .wf-universe-node-label--miro {
+  fill: #999;
+}
+
+.wf-universe-node--miro.is-focus .wf-universe-node-label--miro {
+  fill: #111;
+  font-weight: 600;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-node-label--miro {
+  fill: var(--wf-text-secondary, #ccc);
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-node--miro.is-focus .wf-universe-node-label--miro {
+  fill: var(--wf-text);
+}
+
+/* MiroFish 图例 — 左下角 ENTITY TYPES */
+.wf-universe-legend {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 5;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eaeaea;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-legend {
+  background: color-mix(in srgb, var(--wf-surface) 95%, transparent);
+  border-color: color-mix(in srgb, var(--wf-border) 60%, transparent);
+}
+
+.wf-universe-legend-title {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #e91e63;
+}
+
+.wf-universe-legend-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  max-width: 320px;
+}
+
+.wf-universe-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #555;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-legend-item {
+  color: var(--wf-text-muted);
+}
+
+.wf-universe-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.wf-universe-legend-item em {
+  display: none;
+}
+
+/* MiroFish 节点详情面板 — 右侧浮层 */
+.wf-universe-detail--miro {
+  right: 20px;
+  top: 56px;
+  width: min(340px, calc(100% - 40px));
+  max-height: calc(100% - 80px);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: none;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-detail--miro {
+  background: color-mix(in srgb, var(--wf-surface) 98%, transparent);
+  border-color: color-mix(in srgb, var(--wf-border) 65%, transparent);
+}
+
+.wf-universe-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-detail-header {
+  border-bottom-color: color-mix(in srgb, var(--wf-border) 45%, transparent);
+}
+
+.wf-universe-detail-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-detail-title {
+  color: var(--wf-text);
+}
+
+.wf-universe-detail-badge {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.wf-universe-detail-close {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #999;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.wf-universe-detail-close:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.wf-universe-detail-section {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-detail-section {
+  border-bottom-color: color-mix(in srgb, var(--wf-border) 35%, transparent);
+}
+
+.wf-universe-detail-section-title {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-detail-section-title {
+  color: var(--wf-text);
+}
+
+.wf-universe-detail-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.wf-universe-detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.wf-universe-detail-label {
+  flex-shrink: 0;
+  width: 72px;
+  color: #888;
+  font-weight: 500;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-detail-label {
+  color: var(--wf-text-muted);
+}
+
+.wf-universe-detail-value {
+  flex: 1;
+  color: #222;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-detail-value {
+  color: var(--wf-text);
+}
+
+.wf-universe-detail-value--mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #666;
+}
+
+.wf-universe-detail-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-detail-summary {
+  color: var(--wf-text-secondary, var(--wf-text-muted));
+}
+
+.wf-universe-detail-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 18px;
+}
+
+.wf-universe-detail-label-pill {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #666;
+  background: #f0f0f0;
+}
+
+.wf-studio[data-novelos="1"] .wf-universe-detail-label-pill {
+  background: color-mix(in srgb, var(--wf-surface-muted) 80%, transparent);
+  color: var(--wf-text-muted);
+}
+
+.wf-universe-detail-footer {
+  padding: 12px 18px 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.wf-universe-detail-head {
+  flex: 1;
+  min-width: 0;
+}
+
+.wf-universe-detail-desc {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--wf-text-secondary, var(--wf-text-muted));
+}
+
+.wf-universe-detail-kv {
+  display: none;
+}
+
+.wf-universe-detail-progress {
+  padding: 0 18px 12px;
+}
+
+.wf-universe-detail-progress-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: #eee;
+  overflow: hidden;
+}
+
+.wf-universe-detail-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #e91e63;
+  transition: width 0.3s ease;
+}
+
+.wf-universe-detail-progress-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #888;
+}
+
+.wf-market-tabs--compact .wf-market-tab {
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .wf-universe-summary {
+    gap: 6px;
+  }
+
+  .wf-universe-summary-item {
+    min-width: 52px;
+    padding: 6px 8px;
+  }
+
+  .wf-universe-summary-item strong {
+    font-size: 15px;
+  }
+
+  .wf-universe-tile-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wf-universe-legend {
+    bottom: 12px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+  }
+
+  .wf-universe-graph-context {
+    gap: 8px;
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+
+  .wf-universe-mode-toggle {
+    width: 100%;
+  }
+
+  .wf-view-body--fill {
+    padding: 10px 12px 12px;
+  }
+
+  .wf-view-body--fill .wf-universe-graph-stage {
+    min-height: min(50dvh, 420px);
+  }
+}

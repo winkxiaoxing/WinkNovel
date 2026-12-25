@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f0e6"/>
+      <stop offset="60%" stop-color="#d4e4d0"/>
+      <stop offset="100%" stop-color="#b8cdb4"/>
+    </linearGradient>
+    <linearGradient id="bamboo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2d4a32"/>
+      <stop offset="100%" stop-color="#1a3020"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bSky)"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="#1a3020" opacity="0.06"/>
+  <g fill="url(#bamboo)" opacity="0.35">
+    <rect x="120" y="0" width="14" height="1080" rx="4"/>
+    <rect x="280" y="80" width="10" height="1000" rx="3"/>
+    <rect x="420" y="0" width="16" height="1080" rx="5"/>
+    <rect x="580" y="120" width="12" height="960" rx="4"/>
+    <rect x="1520" y="0" width="14" height="1080" rx="4"/>
+    <rect x="1680" y="60" width="11" height="1020" rx="3"/>
+    <rect x="1780" y="0" width="15" height="1080" rx="5"/>
+  </g>
+  <g stroke="#1a3020" stroke-width="1.5" opacity="0.2" fill="none">
+    <path d="M127 200 h-20 M127 400 h-18 M127 600 h-22"/>
+    <path d="M427 280 h-24 M427 500 h-20"/>
+    <path d="M1527 320 h-18 M1527 550 h-22"/>
+  </g>
+  <path d="M0 850 Q500 720 1000 800 T1920 780 L1920 1080 L0 1080 Z" fill="#3d5c42" opacity="0.2"/>
+  <ellipse cx="960" cy="950" rx="900" ry="200" fill="#2a4530" opacity="0.15"/>
+</svg>

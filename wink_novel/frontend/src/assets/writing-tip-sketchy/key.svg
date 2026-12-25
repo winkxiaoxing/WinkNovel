@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" data-icon="key" style="color:var(--sk-ink,#1E1E28)">
+  <g class="fills" stroke="none">
+    <g class="fill" data-region="c1">
+      <circle cx="32" cy="40" r="16" fill="var(--sk-c1, #FFC933)"/>
+    </g>
+    <g class="fill" data-region="paper">
+      <circle cx="32" cy="40" r="6" fill="var(--sk-paper, #FFFFFF)"/>
+    </g>
+  </g>
+  <g class="ink" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="40" r="16"/>
+    <circle cx="32" cy="40" r="6"/>
+    <line x1="44" y1="50" x2="74" y2="80"/>
+    <line x1="64" y1="70" x2="72" y2="62"/>
+    <line x1="58" y1="64" x2="66" y2="56"/>
+  </g>
+</svg>
+

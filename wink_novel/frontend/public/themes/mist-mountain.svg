@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="mSky" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#dce8ef"/>
+      <stop offset="45%" stop-color="#c5d8e4"/>
+      <stop offset="100%" stop-color="#a8bcc8"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#mSky)"/>
+  <path d="M0 520 Q480 380 960 440 T1920 400 L1920 1080 L0 1080 Z" fill="#7a9aaa" opacity="0.25"/>
+  <path d="M0 620 Q360 500 720 560 T1440 520 L1920 580 L1920 1080 L0 1080 Z" fill="#5d7d8c" opacity="0.3"/>
+  <path d="M0 720 Q400 600 800 660 T1600 620 L1920 700 L1920 1080 L0 1080 Z" fill="#3d5a68" opacity="0.35"/>
+  <rect x="0" y="380" width="1920" height="400" fill="url(#mist)" opacity="0.7"/>
+  <ellipse cx="600" cy="480" rx="420" ry="80" fill="#fff" opacity="0.35"/>
+  <ellipse cx="1300" cy="520" rx="500" ry="100" fill="#fff" opacity="0.28"/>
+  <ellipse cx="960" cy="600" rx="700" ry="120" fill="#fff" opacity="0.22"/>
+</svg>
